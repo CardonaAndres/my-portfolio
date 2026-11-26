@@ -1,34 +1,44 @@
 import Image from "next/image";
 import { Cloud, Database, Layers, Layout, Server, Sparkles, Terminal } from "lucide-react";
 import { TechIcon } from "@/core/components/icons";
+import type { Locale } from "@/core/interfaces/i18n.interface";
 import { TECH_CATEGORIES } from "@/modules/hero/constants/hero.constant";
 
 const CATEGORY_META: Record<
   string,
   {
-    displayTitle: string;
+    displayTitle: Record<Locale, string>;
     Icon: typeof Layout;
   }
 > = {
   frontend: {
-    displayTitle: "Frontend",
+    displayTitle: { es: "Frontend", en: "Frontend" },
     Icon: Layout,
   },
   backend: {
-    displayTitle: "Backend",
+    displayTitle: { es: "Backend", en: "Backend" },
     Icon: Server,
   },
   data: {
-    displayTitle: "Datos",
+    displayTitle: { es: "Datos", en: "Data" },
     Icon: Database,
   },
   cloud: {
-    displayTitle: "DevOps & Cloud",
+    displayTitle: { es: "DevOps & Cloud", en: "DevOps & Cloud" },
     Icon: Cloud,
   },
 };
 
-export const HeroTechStack = () => {
+const AI_TAGS: Record<Locale, readonly string[]> = {
+  es: ["LLMs", "Agentes", "RAG", "Embeddings", "Automatización"],
+  en: ["LLMs", "Agents", "RAG", "Embeddings", "Automation"],
+};
+
+interface HeroTechStackProps {
+  locale?: Locale;
+}
+
+export const HeroTechStack = ({ locale = "es" }: HeroTechStackProps) => {
   const totalTechs = TECH_CATEGORIES.reduce(
     (acc, cat) => acc + cat.items.length,
     0,
@@ -37,7 +47,7 @@ export const HeroTechStack = () => {
   return (
     <section
       id="skills"
-      aria-label="Ecosistema tecnológico"
+      aria-label={locale === "es" ? "Ecosistema tecnológico" : "Technology ecosystem"}
       className="scroll-mt-20 sm:scroll-mt-24 flex flex-col gap-6"
     >
       {/* Encabezado del Stack Tecnológico */}
@@ -52,10 +62,12 @@ export const HeroTechStack = () => {
           </div>
           <div className="flex items-center gap-2">
             <h2 className="font-mono text-xs sm:text-sm font-bold uppercase tracking-wider text-foreground">
-              Stack Tecnológico
+              {locale === "es" ? "Stack Tecnológico" : "Tech Stack"}
             </h2>
             <span className="font-mono text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
-              [ {totalTechs} Tecnologías ]
+              {locale === "es"
+                ? `[ ${totalTechs} Tecnologías ]`
+                : `[ ${totalTechs} Technologies ]`}
             </span>
           </div>
         </div>
@@ -67,7 +79,9 @@ export const HeroTechStack = () => {
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
           </span>
           <span className="text-muted-foreground">
-            Ecosistema de Producción Comprobado
+            {locale === "es"
+              ? "Ecosistema de Producción Comprobado"
+              : "Production-Proven Ecosystem"}
           </span>
         </div>
       </div>
@@ -135,10 +149,12 @@ export const HeroTechStack = () => {
               <Sparkles className="w-3.5 h-3.5 text-blue-500 animate-pulse shrink-0" />
               <div className="flex flex-col">
                 <span className="font-bold text-blue-600 dark:text-blue-400 text-[11px] leading-tight whitespace-nowrap">
-                  Producción Comprobada:
+                  {locale === "es" ? "Producción Comprobada:" : "Production Proven:"}
                 </span>
                 <span className="text-[10px] text-muted-foreground leading-tight whitespace-nowrap">
-                  Clean Code &amp; Alto Rendimiento
+                  {locale === "es"
+                    ? "Clean Code & Alto Rendimiento"
+                    : "Clean Code & High Performance"}
                 </span>
               </div>
             </div>
@@ -149,7 +165,7 @@ export const HeroTechStack = () => {
         <div className="lg:col-span-7 xl:col-span-8 min-w-0 grid grid-cols-1 sm:grid-cols-2 gap-4">
           {TECH_CATEGORIES.map((category) => {
             const meta = CATEGORY_META[category.id] ?? {
-              displayTitle: category.title,
+              displayTitle: { es: category.title, en: category.title },
               Icon: Layout,
             };
             const CategoryIcon = meta.Icon;
@@ -169,7 +185,7 @@ export const HeroTechStack = () => {
                   <div className="flex items-center gap-2">
                     <CategoryIcon className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
                     <h3 className="font-mono text-sm font-bold tracking-tight text-foreground">
-                      {meta.displayTitle}
+                      {meta.displayTitle[locale]}
                     </h3>
                   </div>
                   <span className="font-mono text-[10px] text-muted-foreground uppercase tracking-wider px-2 py-0.5 rounded-md bg-muted/50 border border-border/40">
@@ -250,19 +266,19 @@ export const HeroTechStack = () => {
                   <Sparkles className="w-3.5 h-3.5 animate-pulse" />
                 </span>
                 <span className="text-xs font-bold font-mono text-foreground tracking-tight whitespace-nowrap">
-                  Enfoque AI-First:
+                  {locale === "es" ? "Enfoque AI-First:" : "AI-First Focus:"}
                 </span>
               </div>
 
               {/* En móvil: Badge a la derecha de la cabecera */}
               <span className="inline-flex sm:hidden items-center shrink-0 text-[10px] font-mono font-semibold px-2 py-0.5 rounded-md bg-blue-500/15 text-blue-600 dark:text-blue-400 border border-blue-500/25 select-none">
-                Experiencia IA
+                {locale === "es" ? "Experiencia IA" : "AI Experience"}
               </span>
             </div>
 
             {/* Tags Técnicos en Cápsulas Estilizadas */}
             <div className="flex flex-wrap items-center gap-1.5 font-mono w-full sm:w-auto">
-              {["LLMs", "Agentes", "RAG", "Embeddings", "Automatización"].map((tech) => (
+              {AI_TAGS[locale].map((tech) => (
                 <span
                   key={tech}
                   className="text-[10px] sm:text-[10.5px] px-2 py-0.5 rounded-md bg-muted/60 dark:bg-[#151b27] border border-border/70 text-muted-foreground group-hover:text-foreground group-hover:border-blue-500/30 transition-colors select-none"
@@ -274,7 +290,7 @@ export const HeroTechStack = () => {
 
             {/* En desktop: Badge al extremo derecho */}
             <span className="hidden sm:inline-flex items-center shrink-0 text-[10px] font-mono font-semibold px-2 py-0.5 rounded-md bg-blue-500/15 text-blue-600 dark:text-blue-400 border border-blue-500/25 select-none">
-              Experiencia IA
+              {locale === "es" ? "Experiencia IA" : "AI Experience"}
             </span>
           </div>
         </div>

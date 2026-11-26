@@ -31,19 +31,30 @@ export const ProjectFeaturedCard = ({ project, locale, onSelect }: ProjectFeatur
         {/* Métricas de Alto Impacto */}
         {project.metrics && project.metrics.length > 0 && (
           <div className="grid grid-cols-3 gap-2 pt-0.5">
-            {project.metrics.map((metric) => (
-              <div
-                key={metric.label}
-                className="rounded-xl border border-border/80 bg-muted/40 dark:bg-[#151b27]/80 p-2 sm:p-2.5 text-center flex flex-col justify-center"
-              >
-                <span className="font-mono text-xs sm:text-sm font-bold text-foreground">
-                  {metric.value}
-                </span>
-                <span className="font-mono text-[9.5px] sm:text-[10px] text-muted-foreground uppercase tracking-wider mt-0.5">
-                  {metric.label}
-                </span>
-              </div>
-            ))}
+            {project.metrics.map((metric, idx) => {
+              const label =
+                typeof metric.label === "string"
+                  ? metric.label
+                  : metric.label[locale];
+              const value =
+                typeof metric.value === "string"
+                  ? metric.value
+                  : metric.value[locale];
+
+              return (
+                <div
+                  key={`${label}-${idx}`}
+                  className="rounded-xl border border-border/80 bg-muted/40 dark:bg-[#151b27]/80 p-2 sm:p-2.5 text-center flex flex-col justify-center"
+                >
+                  <span className="font-mono text-xs sm:text-sm font-bold text-foreground">
+                    {value}
+                  </span>
+                  <span className="font-mono text-[9.5px] sm:text-[10px] text-muted-foreground uppercase tracking-wider mt-0.5">
+                    {label}
+                  </span>
+                </div>
+              );
+            })}
           </div>
         )}
       </div>

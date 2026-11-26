@@ -1,22 +1,174 @@
 import type { ProjectCategory, ProjectItem } from "@/modules/projects/interfaces/project.interface";
 
-export const PROJECT_CATEGORIES: {
-  id: ProjectCategory;
-  label: { es: string; en: string };
+export const PROJECT_CATEGORIES: readonly {
+  readonly id: ProjectCategory;
+  readonly label: { readonly es: string; readonly en: string };
 }[] = [
   { id: "all", label: { es: "Todos", en: "All" } },
   { id: "fullstack", label: { es: "Full Stack", en: "Full Stack" } },
   { id: "ai", label: { es: "AI & Agentes", en: "AI & Agents" } },
   { id: "backend", label: { es: "Backend & APIs", en: "Backend & APIs" } },
   { id: "cloud", label: { es: "Cloud & DevOps", en: "Cloud & DevOps" } },
-];
+] as const;
 
-export const PROJECTS_DATA: ProjectItem[] = [
+export const PROJECTS_DATA: readonly ProjectItem[] = [
+  {
+    id: "pedbox-ia-mcp-platform",
+    category: "ai",
+    isFeatured: true,
+    year: "2025 – 2026",
+    status: {
+      es: "En Producción",
+      en: "In Production",
+    },
+    title: {
+      es: "PedBox AI: Plataforma IA & Servidor MCP Multi-Tenant",
+      en: "PedBox AI: Multi-Tenant AI Platform & MCP Server",
+    },
+    tagline: {
+      es: "Monorepo pnpm con servidor MCP en NestJS, arquitectura hexagonal, gestión de API Keys y cuotas/rate limiting en Redis",
+      en: "pnpm monorepo featuring a NestJS MCP server, hexagonal architecture, managed API Keys, and Redis quotas & rate limiting",
+    },
+    myRole: {
+      es: "Arquitecto Backend IA & Desarrollo End-to-End",
+      en: "AI Backend Architect & End-to-End Developer",
+    },
+    challenge: {
+      es: "Exponer capacidades empresariales de PedBox a agentes de Inteligencia Artificial y clientes externos mediante el Model Context Protocol (MCP) bajo un esquema multi-tenant seguro, controlando consumo mensual por empresa, límites de velocidad, auditoría de eventos y trazabilidad sin acoplar el dominio a frameworks o infraestructura.",
+      en: "Exposing PedBox enterprise capabilities to AI agents and external clients via the Model Context Protocol (MCP) under a secure multi-tenant model, enforcing per-company monthly quotas, rate limits, event auditing, and traceability without coupling domain logic to frameworks or infrastructure.",
+    },
+    solution: {
+      es: "Diseñé un monorepo pnpm con arquitectura hexagonal y paquetes de dominio puro (shared, usage, api-keys) separados de la infraestructura (core con TypeORM, migraciones y validación con Zod). Construí el servidor MCP en NestJS (apps/mcp-server), la API y CLI de administración de llaves y planes, y adaptadores de alto rendimiento sobre Redis (ioredis) para rate limiting, contador de cuotas mensuales y deduplicación de rechazos, todo respaldado con pruebas automatizadas en Vitest.",
+      en: "Architected a pnpm monorepo with hexagonal boundaries separating pure domain packages (shared, usage, api-keys) from infrastructure (core with TypeORM migrations and Zod validation). Built the NestJS MCP server (apps/mcp-server), admin API/CLI for key and plan governance, and high-throughput Redis (ioredis) adapters for rate limiting, monthly quota tracking, and rejection deduplication, backed by automated Vitest suites.",
+    },
+    description: {
+      es: "Plataforma modular de Inteligencia Artificial para ecosistemas empresariales multi-tenant. Centraliza un servidor MCP en NestJS, gobierno criptográfico de API Keys, medición de uso por plan y control de tráfico en tiempo real con Redis para habilitar agentes autónomos con seguridad y observabilidad.",
+      en: "Modular AI platform for multi-tenant enterprise ecosystems. Centralizes a NestJS MCP server, cryptographic API Key governance, plan-based usage metering, and real-time Redis traffic control to power autonomous agents securely.",
+    },
+    architecture: {
+      es: "Monorepo pnpm (apps/mcp-server, admin-api, admin-cli + packages de dominio puro); NestJS + TypeScript; TypeORM + PostgreSQL con caché de configuración por empresa; Redis (ioredis) para rate limiting y cuotas; Validación con Zod y pruebas con Vitest.",
+      en: "pnpm monorepo (apps/mcp-server, admin-api, admin-cli + pure domain packages); NestJS + TypeScript; TypeORM + PostgreSQL with per-company config caching; Redis (ioredis) for rate limiting & quotas; Zod validation and Vitest test suites.",
+    },
+    media: {
+      type: "image",
+      url: "/imgs/stack-img.png", // TODO: reemplazar por diagrama de arquitectura en S3
+      alt: "PedBox AI - Plataforma IA y Servidor MCP Multi-Tenant",
+      aspectRatio: "16/9",
+    },
+    gallery: [],
+    technologies: [
+      "NestJS",
+      "TypeScript",
+      "Redis",
+      "TypeORM",
+      "PostgreSQL",
+      "Docker",
+    ],
+    highlights: {
+      es: [
+        "Servidor MCP productivo en NestJS para conectar agentes de IA con herramientas empresariales multi-tenant.",
+        "Arquitectura hexagonal en monorepo pnpm con paquetes de dominio puro desacoplados de la infraestructura.",
+        "Gobierno criptográfico de API Keys, planes por empresa y auditoría de eventos de uso.",
+        "Rate limiting, contador de cuotas mensuales y deduplicación de rechazos sobre Redis (ioredis).",
+        "Validación estricta de entorno y esquemas con Zod, migraciones TypeORM y pruebas con Vitest.",
+      ],
+      en: [
+        "Production NestJS MCP server connecting AI agents to multi-tenant enterprise tools.",
+        "Hexagonal architecture inside a pnpm monorepo with pure domain packages decoupled from infrastructure.",
+        "Cryptographic API Key governance, company plans, and granular usage event auditing.",
+        "Redis-backed (ioredis) rate limiting, monthly quota counters, and rejection deduplication.",
+        "Strict Zod schema/env validation, TypeORM migrations, and automated Vitest test suites.",
+      ],
+    },
+    metrics: [
+      { label: { es: "Protocolo", en: "Protocol" }, value: "MCP Server" },
+      { label: { es: "Control", en: "Control" }, value: "Redis Quotas" },
+      { label: { es: "Arquitectura", en: "Architecture" }, value: "Hexagonal" },
+    ],
+    links: {},
+  },
+  {
+    id: "pedbox-b2c-multitenant",
+    category: "fullstack",
+    isFeatured: true,
+    year: "2025 – 2026",
+    status: {
+      es: "En Producción",
+      en: "In Production",
+    },
+    title: {
+      es: "E-commerce B2C Multi-Tenant & Despliegue Blue-Green",
+      en: "Multi-Tenant B2C E-commerce & Blue-Green CI/CD",
+    },
+    tagline: {
+      es: "Plataforma white-label multi-marca (React + MUI / NestJS) con Redis para caché/colas y estrategia Blue-Green zero downtime en Docker",
+      en: "White-label multi-brand platform (React + MUI / NestJS) with Redis caching/queues and zero-downtime Docker Blue-Green releases",
+    },
+    myRole: {
+      es: "Líder Técnico End-to-End & DevOps",
+      en: "End-to-End Tech Lead & DevOps",
+    },
+    challenge: {
+      es: "Construir una única plataforma e-commerce B2C capaz de operar múltiples marcas y dominios con identidad visual, catálogos y reglas independientes, garantizando despliegues frecuentes en producción sin interrumpir compras activas ni degradar el rendimiento bajo picos de tráfico.",
+      en: "Building a single B2C e-commerce platform able to serve multiple brands and domains with independent visual identity, catalogs, and rules, while guaranteeing frequent production releases with zero downtime and consistent performance under traffic spikes.",
+    },
+    solution: {
+      es: "Lideré el desarrollo integral (React + TypeScript + MUI en frontend con tematización dinámica por dominio y modo oscuro, y NestJS en backend). Diseñé e implementé la infraestructura de despliegue continuo con estrategia Blue-Green sobre Docker y Nginx garantizando cero downtime, e incorporé Redis para caché de alto rendimiento y colas de procesamiento asíncrono en ambos extremos.",
+      en: "Led end-to-end engineering (React + TypeScript + MUI frontend with dynamic domain-based theming and dark mode, paired with a NestJS backend). Architected and deployed a Blue-Green continuous deployment pipeline on Docker and Nginx ensuring zero downtime, and integrated Redis for high-throughput caching and async processing queues across both ends.",
+    },
+    description: {
+      es: "Plataforma e-commerce B2C multi-inquilino de marca blanca diseñada para que múltiples empresas comercialicen sus productos desde una sola base de código. Adapta dinámicamente colores, logotipos, banners y promociones por dominio, respaldada por colas asíncronas en Redis y despliegues Blue-Green sin tiempo de inactividad.",
+      en: "White-label multi-tenant B2C e-commerce platform enabling multiple companies to sell online from a single codebase. Dynamically adapts brand colors, logos, banners, and promotions per domain, backed by Redis async queues and zero-downtime Blue-Green releases.",
+    },
+    architecture: {
+      es: "Frontend React + TypeScript + MUI con tokens dinámicos multi-marca; Backend NestJS + PostgreSQL; Redis para caché y colas asíncronas; Despliegue continuo Blue-Green en Docker Compose con Nginx y GitHub Actions.",
+      en: "React + TypeScript + MUI frontend with dynamic multi-brand tokens; NestJS + PostgreSQL backend; Redis for caching and async queues; Blue-Green continuous deployment on Docker Compose with Nginx and GitHub Actions.",
+    },
+    media: {
+      type: "image",
+      url: "/imgs/project-img.png", // TODO: reemplazar por captura o diagrama en S3
+      alt: "E-commerce B2C Multi-Tenant White-Label",
+      aspectRatio: "16/9",
+    },
+    gallery: [],
+    technologies: [
+      "NestJS",
+      "React",
+      "MUI",
+      "TypeScript",
+      "Redis",
+      "Docker",
+      "Nginx",
+      "GitHub Actions",
+    ],
+    highlights: {
+      es: [
+        "Arquitectura white-label multi-tenant que adapta identidad visual, contenido y promociones por dominio.",
+        "Estrategia de despliegue continuo Blue-Green sobre Docker y Nginx garantizando cero downtime.",
+        "Redis integrado para caché de catálogo y colas de procesamiento asíncrono en frontend y backend.",
+        "Diseño mobile-first con soporte nativo para modo claro/oscuro y preparación CMS.",
+        "Aislamiento de datos y configuración independiente por inquilino.",
+      ],
+      en: [
+        "White-label multi-tenant architecture adapting visual identity, content, and promotions per domain.",
+        "Blue-Green continuous deployment strategy on Docker and Nginx ensuring zero downtime.",
+        "Redis integrated for catalog caching and asynchronous processing queues across frontend and backend.",
+        "Mobile-first UI with native light/dark mode and CMS-ready configuration.",
+        "Strict data isolation and independent configuration per tenant.",
+      ],
+    },
+    metrics: [
+      { label: { es: "Disponibilidad", en: "Availability" }, value: "Zero Downtime" },
+      { label: { es: "Arquitectura", en: "Architecture" }, value: "Multi-Tenant" },
+      { label: { es: "Despliegue", en: "Deployment" }, value: "Blue-Green" },
+    ],
+    links: {},
+  },
   {
     id: "newstetic-sst-microservices",
     category: "fullstack",
     isFeatured: true,
-    year: "2024",
+    year: "2025",
     status: {
       es: "En Producción",
       en: "In Production",
@@ -82,8 +234,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
       ],
     },
     metrics: [
-      { label: "Arquitectura", value: "Microservicios" },
-      { label: "Seguridad", value: "JWT Auth" },
+      { label: { es: "Gestión", en: "Management" }, value: { es: "-45% Tiempo", en: "-45% Time" } },
+      { label: { es: "Arquitectura", en: "Architecture" }, value: { es: "Microservicios", en: "Microservices" } },
       { label: "Database", value: "SQL Server" },
     ],
     links: {
@@ -94,8 +246,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
   {
     id: "newstetic-buyorder-microservices",
     category: "fullstack",
-    isFeatured: true,
-    year: "2024",
+    isFeatured: false,
+    year: "2025",
     status: {
       es: "En Producción",
       en: "In Production",
@@ -161,8 +313,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
       ],
     },
     metrics: [
-      { label: "Seguimiento", value: "Automatizado" },
-      { label: "Arquitectura", value: "Microservicios" },
+      { label: { es: "Operación", en: "Operations" }, value: { es: "-60% Tiempo", en: "-60% Time" } },
+      { label: { es: "Arquitectura", en: "Architecture" }, value: { es: "Microservicios", en: "Microservices" } },
       { label: "Database", value: "SQL Server" },
     ],
     links: {
@@ -173,7 +325,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
   {
     id: "factus-facturacion-electronica",
     category: "fullstack",
-    isFeatured: true,
+    isFeatured: false,
     year: "2024",
     status: {
       es: "En Producción",
@@ -440,96 +592,209 @@ export const PROJECTS_DATA: ProjectItem[] = [
     },
   },
   {
-    id: "atmopel-b2c-ecommerce",
-    category: "fullstack",
+    id: "pedbox-payments-hub",
+    category: "backend",
     isFeatured: false,
-    year: "2024 – 2025",
+    year: "2025 – 2026",
     status: {
       es: "En Producción",
       en: "In Production",
     },
     title: {
-      es: "Plataforma E-commerce B2C Atmopel",
-      en: "Atmopel B2C E-commerce Platform",
+      es: "PedBox Payments Hub: Pagos Multi-Tenant & Multi-Pasarela",
+      en: "PedBox Payments Hub: Multi-Tenant Payment Orchestrator",
     },
     tagline: {
-      es: "Soporte evolutivo continuo, modernización brownfield, contenedorización Docker e integración ERP Siesa de misión crítica",
-      en: "Continuous evolutionary support, brownfield modernization, Docker containerization, and mission-critical Siesa ERP sync",
+      es: "Centralización de pagos de facturas para múltiples empresas y pasarelas con conciliación y recibos automáticos en ERP",
+      en: "Centralized invoice payment orchestration across multiple companies and gateways with automated ERP receipt posting",
     },
     myRole: {
-      es: "Soporte Evolutivo, DevOps & Integraciones Core",
-      en: "Evolutionary Support, DevOps & Core Integrations",
+      es: "Arquitectura Backend & Integración de Pasarelas",
+      en: "Backend Architecture & Payment Gateway Integration",
     },
     challenge: {
-      es: "Asumir la titularidad técnica de una tienda virtual B2C en producción continua con deuda técnica acumulada, dependencias desalineadas entre entornos y procesos de sincronización manual propensos a inconsistencias de catálogo, stock y tarifas frente al ERP empresarial central.",
-      en: "Taking technical ownership of an active, production-grade B2C e-commerce platform with legacy technical debt, inconsistent environments, and manual synchronization prone to inventory and pricing discrepancies against the central enterprise ERP.",
+      es: "Reemplazar portales de pago duplicados por cliente que multiplicaban el mantenimiento de credenciales, webhooks y lógica de conciliación contable frente a distintos ERPs.",
+      en: "Replacing duplicated per-client payment portals that multiplied maintenance overhead across gateway credentials, webhooks, and accounting reconciliation against heterogeneous ERPs.",
     },
     solution: {
-      es: "Orquesté la contenedorización completa de cliente y servidor mediante Docker y Docker Compose para paridad estricta dev/prod, vinculándola a una red de monitoreo externa. Automaticé la sincronización bidireccional de inventario y precios contra Web Services SOAP del ERP Siesa mediante cron schedulers resilientes, instrumenté telemetría HTTP en tiempo real con Prometheus (prom-client) y estandaricé el flujo de Git bajo convenciones estrictas.",
-      en: "Architected complete containerization across client and server via Docker & Docker Compose for strict dev/prod parity connected to an external observability network. Automated bi-directional inventory and pricing synchronization against Siesa ERP SOAP Web Services with resilient cron jobs, instrumented real-time HTTP telemetry using Prometheus (prom-client), and standardized Git development workflows.",
+      es: "Diseñé un hub unificado multi-tenant y multi-pasarela (Place to Pay, etc.) donde cada empresa parametriza sus credenciales, marca y conector ERP sin duplicar código. El sistema registra el intento, redirige a la pasarela, consulta y persiste el estado transaccional y genera automáticamente el recibo de pago aprobado en el ERP.",
+      en: "Engineered a unified multi-tenant, multi-gateway hub (Place to Pay, etc.) where each tenant configures its own gateway credentials, branding, and ERP connector with zero code duplication. Tracks payment intents, handles gateway callbacks, persists transaction states, and posts approved receipts straight into the ERP.",
     },
     description: {
-      es: "Gestión técnica, mantenimiento evolutivo y desarrollo de nuevas funcionalidades para la plataforma e-commerce de Atmopel (líder en distribución mayorista y minorista de repuestos y accesorios en Colombia). Implementación de infraestructura Dockerizada, optimización de queries MySQL críticas, automatización de integraciones SOAP y monitoreo preventivo de tráfico.",
-      en: "Technical management, evolutionary maintenance, and feature development for Atmopel's e-commerce platform (leading distributor of automotive and motorcycle parts in Colombia). Containerized infrastructure deployment, critical MySQL query tuning, automated SOAP integrations, and proactive HTTP traffic monitoring.",
+      es: "Plataforma centralizada de recaudo de facturas que atiende múltiples empresas y pasarelas de pago desde un solo servicio. Automatiza el ciclo completo desde el inicio del pago del cliente hasta la generación del recibo contable en el ERP corporativo.",
+      en: "Centralized invoice payment platform serving multiple companies and payment gateways from a single service. Automates the full lifecycle from customer checkout to accounting receipt generation in the corporate ERP.",
     },
     architecture: {
-      es: "Frontend SSR con Express.js + plantillas EJS y gestión de sesiones; Backend REST API en Node.js/Express con MySQL relacional y orquestador de cron jobs; Infraestructura en Docker Compose vinculada a red de monitoreo externa (Prometheus, Promtail/Loki).",
-      en: "SSR Frontend with Express.js + EJS templates and session management; REST API Backend in Node.js/Express with relational MySQL and cron schedulers; Docker Compose infrastructure connected to an external monitoring network (Prometheus, Promtail/Loki).",
+      es: "Arquitectura modular cliente/servidor con adaptadores desacoplados por pasarela y por ERP, persistencia transaccional y despliegue contenerizado en Docker.",
+      en: "Modular client/server architecture with decoupled gateway and ERP adapters, transactional persistence, and containerized Docker deployment.",
     },
     media: {
       type: "image",
-      url: "/imgs/project-img.png", // Imagen preview principal de la card (o pega tu URL de S3)
-      alt: "Plataforma E-commerce B2C Atmopel",
+      url: "/imgs/stack-img.png", // TODO: reemplazar por diagrama de arquitectura en S3
+      alt: "PedBox Payments Hub - Arquitectura Multi-Pasarela",
       aspectRatio: "16/9",
     },
-    // Galería multimedia para el Modal: puedes añadir todas las fotos y videos desde tu S3 aquí
-    gallery: [
-      /*
-      {
-        type: "video",
-        url: "https://tu-bucket.s3.amazonaws.com/videos/atmopel-demo.mp4",
-        poster: "https://tu-bucket.s3.amazonaws.com/posters/atmopel-poster.png",
-        alt: "Demostración en Video del E-commerce Atmopel",
-      },
-      {
-        type: "image",
-        url: "https://tu-bucket.s3.amazonaws.com/imgs/atmopel-catalogo.png",
-        alt: "Catálogo y Búsqueda de Productos Atmopel",
-      },
-      */
-    ],
-    technologies: [
-      "Node.js",
-      "Express",
-      "MySQL",
-      "Docker",
-      "Git",
-      "Linux",
-    ],
+    gallery: [],
+    technologies: ["NestJS", "React", "TypeScript", "PostgreSQL", "Docker"],
     highlights: {
       es: [
-        "Contenedorización integral con Docker y Docker Compose (dev/prod) garantizando aislamiento y despliegues reproducibles.",
-        "Automatización de sincronización de referencias, stock activo y reglas de precios mediante Web Services SOAP de Siesa ERP.",
-        "Instrumentación de telemetría HTTP en tiempo real con Prometheus (prom-client) capturando throughput, histogramas de latencia y errores.",
-        "Desarrollo de nuevas funcionalidades comerciales: filtrado de productos destacados, validación de pedidos, formularios y plantillas dinámicas.",
-        "Reestructuración del flujo de Git con commits convencionales y resolución de cuellos de botella en consultas críticas de MySQL.",
+        "Arquitectura multi-tenant sin duplicación de código: credenciales, marca y ERP parametrizados por empresa.",
+        "Integración desacoplada con múltiples pasarelas de pago (Place to Pay y conectores extensibles).",
+        "Consulta y persistencia de estados transaccionales con trazabilidad completa.",
+        "Generación automática del recibo de pago aprobado en el ERP de cada empresa.",
       ],
       en: [
-        "Full containerization with Docker & Docker Compose (dev/prod) ensuring environment parity and isolated runtime dependencies.",
-        "Automated synchronization of inventory references, live stock, and pricing rules against Siesa ERP SOAP Web Services.",
-        "Real-time HTTP telemetry instrumentation via Prometheus (prom-client) capturing throughput, latency histograms, and error rates.",
-        "Shipped business-critical features: featured product filters, order validation workflows, forms, and dynamic templates.",
-        "Git workflow standardization with conventional commits and elimination of SQL query bottlenecks in MySQL.",
+        "Multi-tenant architecture with zero code duplication: credentials, branding, and ERP configured per company.",
+        "Decoupled integration supporting multiple payment gateways (Place to Pay and extensible adapters).",
+        "Full transactional state tracking, polling, and audit persistence.",
+        "Automated accounting receipt posting into each company's ERP upon payment approval.",
       ],
     },
     metrics: [
-      { label: "Infraestructura", value: "Dockerizada" },
-      { label: "Integración", value: "SOAP Siesa" },
-      { label: "Monitoreo", value: "Prometheus" },
+      { label: { es: "Modelo", en: "Model" }, value: "Multi-Tenant" },
+      { label: { es: "Pasarelas", en: "Gateways" }, value: "Multi-Gateway" },
+      { label: "ERP", value: { es: "Auto-Recibo", en: "Auto-Receipt" } },
     ],
-    links: {
-      // live: "https://tienda.atmopel.com", // Descomenta y coloca la URL si está pública
+    links: {},
+  },
+  {
+    id: "pedbox-integration-grpc",
+    category: "backend",
+    isFeatured: false,
+    year: "2025 – 2026",
+    status: {
+      es: "En Producción",
+      en: "In Production",
     },
+    title: {
+      es: "PedBox Integration Service (gRPC + Protobuf)",
+      en: "PedBox Integration Service (gRPC + Protobuf)",
+    },
+    tagline: {
+      es: "Monorepo NestJS sobre gRPC (HTTP/2) y Protocol Buffers v1 para sincronizar PedBox y PedBox One con mapeo de tenants",
+      en: "NestJS monorepo over gRPC (HTTP/2) and Protocol Buffers v1 bridging PedBox and PedBox One with tenant mapping",
+    },
+    myRole: {
+      es: "Arquitectura Distribuida & Backend gRPC",
+      en: "Distributed Architecture & gRPC Backend",
+    },
+    challenge: {
+      es: "Interconectar dos ecosistemas con modelos de identidad incompatibles (PedBox con tenants numéricos INT y el nuevo ERP PedBox One con tenants UUID) garantizando contratos tipados estrictos, baja latencia y validación bajo carga.",
+      en: "Bridging two ecosystems with incompatible identity models (PedBox using numeric INT tenants and the new PedBox One ERP using UUID tenants) while enforcing strict typed contracts, low latency, and load resilience.",
+    },
+    solution: {
+      es: "Construí un servicio intermediario en monorepo NestJS con aplicaciones gRPC independientes sobre HTTP/2 y contratos Protocol Buffers v1. Resuelve mapeos de tenants en PostgreSQL, normaliza contratos entre sistemas e incluye suites de pruebas unitarias, de integración, E2E y de carga en Vitest.",
+      en: "Built an intermediary NestJS monorepo hosting independent gRPC services over HTTP/2 with Protocol Buffers v1 contracts. Resolves tenant mappings in PostgreSQL, normalizes cross-system payloads, and ships with unit, integration, E2E, and load test suites in Vitest.",
+    },
+    description: {
+      es: "Puente interno de alta velocidad basado en gRPC y Protocol Buffers para sincronización de datos entre la plataforma comercial PedBox y el nuevo ERP en la nube PedBox One.",
+      en: "High-speed internal gRPC and Protocol Buffers bridge synchronizing data between the PedBox commercial platform and the new PedBox One cloud ERP.",
+    },
+    architecture: {
+      es: "Monorepo NestJS (apps/pedbox :50052 y apps/pedbox-one :50051); Transporte gRPC sobre HTTP/2 con contratos Protobuf v1; Mapeo de tenants en PostgreSQL; Pruebas unit/integration/e2e/load con Vitest y Docker.",
+      en: "NestJS monorepo (apps/pedbox :50052 and apps/pedbox-one :50051); gRPC over HTTP/2 with Protobuf v1 contracts; PostgreSQL tenant mapping; Vitest unit/integration/e2e/load suites and Docker.",
+    },
+    media: {
+      type: "image",
+      url: "/imgs/stack-img.png", // TODO: reemplazar por diagrama gRPC en S3
+      alt: "PedBox Integration Service - Arquitectura gRPC",
+      aspectRatio: "16/9",
+    },
+    gallery: [],
+    technologies: ["NestJS", "TypeScript", "PostgreSQL", "Docker", "Node.js"],
+    highlights: {
+      es: [
+        "Comunicación de baja latencia sobre gRPC (HTTP/2) con contratos fuertemente tipados en Protocol Buffers v1.",
+        "Resolución transparente de mapeos entre tenants numéricos (INT) y UUID respaldada en PostgreSQL.",
+        "Arquitectura monorepo NestJS modular con aplicaciones independientes y librerías compartidas.",
+        "Cobertura de pruebas unitarias, integración, E2E y pruebas de carga automatizadas con Vitest.",
+      ],
+      en: [
+        "Low-latency gRPC (HTTP/2) transport governed by strongly typed Protocol Buffers v1 contracts.",
+        "Transparent mapping resolution between numeric (INT) and UUID tenants backed by PostgreSQL.",
+        "Modular NestJS monorepo with independent service apps and shared libraries.",
+        "Automated unit, integration, E2E, and load testing suites powered by Vitest.",
+      ],
+    },
+    metrics: [
+      { label: { es: "Transporte", en: "Transport" }, value: "gRPC / HTTP2" },
+      { label: { es: "Contratos", en: "Contracts" }, value: "Protobuf v1" },
+      { label: { es: "Calidad", en: "Quality" }, value: "4 Test Suites" },
+    ],
+    links: {},
+  },
+  {
+    id: "cipa-gacm-settlements",
+    category: "fullstack",
+    isFeatured: false,
+    year: "2025 – 2026",
+    status: {
+      es: "En Producción",
+      en: "In Production",
+    },
+    title: {
+      es: "GACM: Sistema de Liquidación de Acuerdos Comerciales",
+      en: "GACM: Commercial Agreements Settlement Platform",
+    },
+    tagline: {
+      es: "Plataforma Full Stack (React + NestJS) que centraliza acuerdos, portafolios y liquidaciones con carga masiva y cron jobs",
+      en: "Full Stack platform (React + NestJS) centralizing commercial agreements, portfolios, and settlements with bulk loading & schedulers",
+    },
+    myRole: {
+      es: "Líder de Desarrollo End-to-End",
+      en: "End-to-End Lead Developer",
+    },
+    challenge: {
+      es: "Automatizar la gestión y liquidación periódica de acuerdos comerciales y portafolios que se procesaban manualmente en hojas de cálculo propensas a errores y sin trazabilidad ejecutiva.",
+      en: "Automating the management and periodic settlement of commercial agreements and portfolios previously processed manually in error-prone spreadsheets without executive visibility.",
+    },
+    solution: {
+      es: "Lideré el desarrollo end-to-end en un monorepo React + Vite y NestJS con despliegue automatizado en producción. Implementé motores de carga masiva con validación de reglas de negocio, tareas programadas (cron jobs) para liquidaciones periódicas y un dashboard interactivo de seguimiento.",
+      en: "Led end-to-end delivery of a React + Vite and NestJS monorepo with automated production deployments. Engineered bulk-upload pipelines with business-rule validation, scheduled cron jobs for automated settlements, and an interactive tracking dashboard.",
+    },
+    description: {
+      es: "Plataforma empresarial que centraliza acuerdos comerciales, portafolios y liquidaciones periódicas, eliminando trabajo manual mediante procesamiento masivo, schedulers automáticos y analítica operativa.",
+      en: "Enterprise platform centralizing commercial agreements, portfolios, and periodic settlements, eliminating manual workloads through bulk ingestion, automated schedulers, and operational analytics.",
+    },
+    architecture: {
+      es: "Monorepo con cliente React + Vite + TypeScript y API NestJS; Base de datos relacional PostgreSQL; Tareas programadas (cron jobs) y despliegue automatizado en producción con Docker.",
+      en: "Monorepo featuring React + Vite + TypeScript client and NestJS API; Relational PostgreSQL database; Scheduled cron jobs and automated Docker production deployment.",
+    },
+    media: {
+      type: "image",
+      url: "/imgs/project-img.png", // TODO: reemplazar por captura o diagrama en S3
+      alt: "GACM - Sistema de Liquidación de Acuerdos Comerciales",
+      aspectRatio: "16/9",
+    },
+    gallery: [],
+    technologies: [
+      "React",
+      "NestJS",
+      "TypeScript",
+      "PostgreSQL",
+      "Docker",
+      "GitHub Actions",
+    ],
+    highlights: {
+      es: [
+        "Centralización de acuerdos comerciales, portafolios y liquidaciones con trazabilidad completa.",
+        "Procesamiento de carga masiva con validación automática de reglas de negocio.",
+        "Tareas programadas (cron jobs) para ejecución periódica de liquidaciones sin intervención manual.",
+        "Dashboard de seguimiento gerencial y despliegue continuo automatizado en producción.",
+      ],
+      en: [
+        "Centralized management of commercial agreements, portfolios, and settlements with full traceability.",
+        "Bulk data loading engine with automated business rule validation.",
+        "Scheduled cron jobs executing periodic settlements without manual intervention.",
+        "Executive tracking dashboard and automated CI/CD production releases.",
+      ],
+    },
+    metrics: [
+      { label: { es: "Ingesta", en: "Ingestion" }, value: { es: "Carga Masiva", en: "Bulk Load" } },
+      { label: { es: "Procesos", en: "Jobs" }, value: "Cron Jobs" },
+      { label: { es: "Despliegue", en: "Deploy" }, value: "CI/CD Auto" },
+    ],
+    links: {},
   },
   {
     id: "atmopel-data-sync",
@@ -744,8 +1009,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
       en: "Maintaining and scaling Pedbox's core master data synchronization engine, responsible for feeding live product catalogs, stock, client credit portfolios, and logistics routes from enterprise ERPs. The challenge lay in ingesting heavy, heterogeneous SOAP/XML payloads, preventing client record duplication across relational schemas, and ensuring inventory consistency across mobile apps and e-commerce.",
     },
     solution: {
-      es: "Lideré el soporte correctivo y evolutivo de la API en producción. Diseñé algoritmos de desduplicación y sanitización en vuelo para terceros y sucursales, optimizando la asignación de vendedores y usuarios CRM. Implementé validaciones y adaptaciones multi-empresa (empresas 47, 50, etc.), mejoré el parser de diffgrams SOAP XML para soportar múltiples DataSets relacionales, incorporé soporte para ingesta por lotes desde archivos Excel con xlsx, y reorganicé los endpoints de sincronización dedicados para e-commerce y geolocalización.",
-      en: "Led continuous corrective and evolutionary maintenance for the production API. Engineered in-flight deduplication and data sanitization algorithms for customers and branch offices, streamlining seller assignments and CRM workflows. Rolled out multi-tenant company adapters (companies 47, 50, etc.), refined the SOAP XML diffgram parser across complex multi-table DataSets, added batch ingestion from Excel files via xlsx, and restructured dedicated sync pipelines for e-commerce and logistics geolocation.",
+      es: "Lideré el soporte correctivo y evolutivo de la API en producción. Diseñé algoritmos de desduplicación y sanitización en vuelo para terceros y sucursales, optimizando la asignación de vendedores y usuarios CRM. Implementé validaciones y adaptaciones multi-empresa con reglas personalizadas, mejoré el parser de diffgrams SOAP XML para soportar múltiples DataSets relacionales, incorporé soporte para ingesta por lotes desde archivos Excel con xlsx, y reorganicé los endpoints de sincronización dedicados para e-commerce y geolocalización.",
+      en: "Led continuous corrective and evolutionary maintenance for the production API. Engineered in-flight deduplication and data sanitization algorithms for customers and branch offices, streamlining seller assignments and CRM workflows. Rolled out multi-tenant company adapters with custom business rules, refined the SOAP XML diffgram parser across complex multi-table DataSets, added batch ingestion from Excel files via xlsx, and restructured dedicated sync pipelines for e-commerce and logistics geolocation.",
     },
     description: {
       es: "Servicio backend especializado en la extracción, transformación e ingesta masiva de entidades maestras (productos, stock, clientes, listas de precios, cartera crediticia y fletes) entre sistemas de gestión ERP (Siesa, DMS, servicios SOAP) y la plataforma transaccional Pedbox. Cuenta con autenticación JWT, sincronización automática periódica y canales de actualización para e-commerce.",
@@ -790,7 +1055,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
         "Soporte evolutivo continuo y resolución de incidencias en producción para el motor de sincronización de Pedbox.",
         "Desarrollo de lógica de desduplicación de clientes y sucursales en la sincronización masiva hacia MySQL.",
         "Integración de protocolos SOAP y parseo de respuestas XML diffgram complejas con múltiples DataSets.",
-        "Parametrización y reglas de sincronización multi-tenant para diversas empresas clientes (compañías 47, 50, etc.).",
+        "Parametrización y reglas de sincronización multi-tenant adaptadas a múltiples empresas clientes.",
         "Sincronización de cartera de crédito, estados de cuenta y listas de precios segmentadas por cliente.",
         "Pipeline de actualización en tiempo real de inventario y referencias para tiendas e-commerce.",
       ],
@@ -798,7 +1063,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
         "Continuous evolutionary maintenance and production incident resolution for Pedbox's synchronization engine.",
         "Engineered customer and branch office deduplication logic during heavy MySQL batch synchronization.",
         "Integrated SOAP protocols with robust XML diffgram parsing across complex relational DataSets.",
-        "Parametrization and multi-tenant synchronization logic tailored for distinct enterprise clients (companies 47, 50, etc.).",
+        "Parametrization and multi-tenant synchronization logic tailored across distinct enterprise clients.",
         "Automated credit portfolio, billing balances, and tiered customer price list synchronization.",
         "Real-time inventory and catalog update pipeline dedicated to e-commerce storefronts.",
       ],
@@ -812,91 +1077,4 @@ export const PROJECTS_DATA: ProjectItem[] = [
       // Repositorio y endpoints privados corporativos Pedbox S.A.S
     },
   },
-  {
-    id: "reservify-restaurant-platform",
-    category: "fullstack",
-    isFeatured: false,
-    year: "2024",
-    status: {
-      es: "En Producción",
-      en: "In Production",
-    },
-    title: {
-      es: "Reservify: Sistema de Reservas para Restaurantes",
-      en: "Reservify: Restaurant Booking & Seating Platform",
-    },
-    tagline: {
-      es: "Arquitectura Full Stack con API asíncrona en Python FastAPI, frontend reactivo en React y control de turnos",
-      en: "Full Stack architecture featuring async Python FastAPI, reactive React UI, and end-to-end table management",
-    },
-    myRole: {
-      es: "Desarrollador Full Stack & Diseñador de API",
-      en: "Full Stack Developer & API Designer",
-    },
-    challenge: {
-      es: "Eliminar la fricción operativa y errores de sobreventa en restaurantes que administraban sus mesas y horarios de forma manual, provocando cancelaciones sin previo aviso, cuellos de botella en horas pico y nula visibilidad de ocupación en tiempo real.",
-      en: "Eliminating operational friction and overbooking errors for restaurants managing tables and shifts manually, causing unannounced cancellations, peak-hour bottlenecks, and zero live occupancy visibility.",
-    },
-    solution: {
-      es: "Diseñé y construí Reservify de extremo a extremo: una API asíncrona en Python con FastAPI y Pydantic para validación estricta de datos y consultas concurrentes sobre MySQL. Desarrollé una interfaz cliente SPA intuitiva y accesible en React con Tailwind CSS para reservas en 3 pasos, junto a un panel administrativo con bloqueo de turnos, gestión de disponibilidad y auditoría de solicitudes, todo empaquetado bajo Docker.",
-      en: "Engineered Reservify end-to-end: a high-throughput async Python API with FastAPI and Pydantic for rigid validation and concurrent MySQL operations. Built an intuitive SPA in React with Tailwind CSS for seamless 3-step reservations, paired with an administrative backoffice for shift locks, table capacity control, and request auditing, containerized with Docker.",
-    },
-    description: {
-      es: "Plataforma web integral de reservas en línea diseñada para el sector gastronómico. Permite a los comensales agendar mesas en segundos y a los administradores gestionar horarios, capacidad de salas, historial de clientes y estados de servicio desde un panel intuitivo y responsivo.",
-      en: "Comprehensive online reservation platform built for the culinary industry. Enables guests to book tables in seconds while empowering restaurant managers to control operating hours, room capacity, customer histories, and seating status from an intuitive responsive dashboard.",
-    },
-    architecture: {
-      es: "API REST asíncrona en Python + FastAPI; Validación de esquemas con Pydantic; Base de datos relacional MySQL; Frontend SPA con React y Tailwind CSS; Contenedorización con Docker y despliegue en Vercel.",
-      en: "Async REST API with Python + FastAPI; Schema validation via Pydantic; Relational MySQL database; SPA Frontend with React & Tailwind CSS; Containerization with Docker and deployment on Vercel.",
-    },
-    media: {
-      type: "image",
-      url: "https://raw.githubusercontent.com/CardonaAndres/Portfolio/master/public/assets/imgs/projects/main/reservify/ReservifyIMG.webp",
-      alt: "Reservify: Sistema de Reservas para Restaurantes",
-      aspectRatio: "16/9",
-      fit: "contain",
-    },
-    // Galería multimedia para el Modal: puedes añadir todas las fotos y videos desde tu S3 aquí
-    gallery: [
-      /*
-      {
-        type: "image",
-        url: "https://storage.clodix.com.co/portfolio/reservify/dashboard.png",
-        alt: "Panel Administrativo de Reservas y Turnos",
-      },
-      */
-    ],
-    technologies: [
-      "Python",
-      "FastAPI",
-      "React",
-      "Tailwind",
-      "MySQL",
-      "Docker",
-    ],
-    highlights: {
-      es: [
-        "Diseño y desarrollo end-to-end de API asíncrona de alto rendimiento con Python y FastAPI.",
-        "Interfaz de usuario reactiva en React y Tailwind CSS con flujo de reserva sin fricción en 3 pasos.",
-        "Panel administrativo con control de horarios, bloqueo de turnos y métricas de ocupación en tiempo real.",
-        "Validación tipada de esquemas y serialización con Pydantic y base de datos relacional MySQL.",
-        "Infraestructura contenerizada con Docker y despliegue continuo en Vercel.",
-      ],
-      en: [
-        "End-to-end design and delivery of a high-performance async API in Python powered by FastAPI.",
-        "Reactive UI in React & Tailwind CSS featuring a frictionless 3-step customer reservation flow.",
-        "Administrative backoffice with shift schedules, table lockouts, and live occupancy metrics.",
-        "Rigid data validation and schema serialization with Pydantic and relational MySQL.",
-        "Containerized infrastructure with Docker and continuous automated deployment on Vercel.",
-      ],
-    },
-    metrics: [
-      { label: "API Core", value: "FastAPI (Py)" },
-      { label: "Frontend", value: "React SPA" },
-      { label: "Contenedor", value: "Docker" },
-    ],
-    links: {
-      github: "https://github.com/CardonaAndres/Server-Reservify",
-    },
-  },
-];
+] as const;

@@ -39,7 +39,7 @@ async function LocalizedFooter({
     : DEFAULT_LOCALE;
   const dict = await getDictionary(locale);
 
-  return <Footer dict={dict.footer} />;
+  return <Footer currentLocale={locale} dict={dict.footer} navDict={dict.nav} />;
 }
 
 export default function LangLayout({ children, params }: LangLayoutProps) {

@@ -44,15 +44,26 @@ export const ExperienceProductItem = ({
         {/* Métricas / Badges Clave */}
         {product.metrics && product.metrics.length > 0 && (
           <div className="flex flex-wrap items-center gap-1.5 self-start">
-            {product.metrics.map((metric) => (
-              <span
-                key={metric.label}
-                title={metric.label}
-                className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/25"
-              >
-                {metric.value}
-              </span>
-            ))}
+            {product.metrics.map((metric, idx) => {
+              const label =
+                typeof metric.label === "string"
+                  ? metric.label
+                  : metric.label[locale];
+              const value =
+                typeof metric.value === "string"
+                  ? metric.value
+                  : metric.value[locale];
+
+              return (
+                <span
+                  key={`${label}-${idx}`}
+                  title={label}
+                  className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/25"
+                >
+                  {value}
+                </span>
+              );
+            })}
           </div>
         )}
       </div>

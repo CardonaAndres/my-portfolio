@@ -54,6 +54,6 @@ export const esDictionary: Dictionary = {
   },
   footer: {
     rights: "Todos los derechos reservados.",
-    designedWith: "Diseñado y desarrollado con Next.js y Tailwind CSS.",
+    designedWith: "Arquitectura limpia, sistemas escalables e ingeniería AI-First.",
   },
 };

@@ -13,9 +13,11 @@ export interface ProjectMedia {
   fit?: "cover" | "contain";
 }
 
+export type LocalizedMetricText = string | Record<Locale, string>;
+
 export interface ProjectMetric {
-  label: string;
-  value: string;
+  label: LocalizedMetricText;
+  value: LocalizedMetricText;
 }
 
 export interface ProjectLinks {
@@ -62,13 +64,13 @@ export interface ProjectItem {
     en: string;
   };
   media: ProjectMedia;
-  gallery?: ProjectMedia[];
-  technologies: string[];
+  gallery?: readonly ProjectMedia[];
+  technologies: readonly string[];
   highlights: {
-    es: string[];
-    en: string[];
+    es: readonly string[];
+    en: readonly string[];
   };
-  metrics: ProjectMetric[];
+  metrics: readonly ProjectMetric[];
   links: ProjectLinks;
 }
 

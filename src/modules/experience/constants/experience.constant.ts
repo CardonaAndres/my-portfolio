@@ -1,4 +1,7 @@
-import type { ExperienceItem } from "@/modules/experience/interfaces/experience.interface";
+import type {
+  EducationItem,
+  ExperienceItem,
+} from "@/modules/experience/interfaces/experience.interface";
 
 export const EXPERIENCES_DATA: readonly ExperienceItem[] = [
   {
@@ -65,6 +68,87 @@ export const EXPERIENCES_DATA: readonly ExperienceItem[] = [
           "GitHub Actions",
           "PostgreSQL",
           "TypeScript",
+        ],
+      },
+      {
+        id: "pedbox-ia-mcp-platform",
+        isFeatured: true,
+        type: "production",
+        title: {
+          es: "Plataforma IA & Servidor MCP Multi-Tenant",
+          en: "Multi-Tenant AI Platform & MCP Server",
+        },
+        role: {
+          es: "Arquitecto & Desarrollador Backend IA",
+          en: "AI Backend Architect & Developer",
+        },
+        description: {
+          es: "Monorepo con servidor MCP en NestJS y arquitectura hexagonal para exponer capacidades empresariales a agentes de IA con control estricto de API Keys, cuotas y rate limiting.",
+          en: "Monorepo featuring a NestJS MCP server and hexagonal architecture exposing enterprise capabilities to AI agents with strict API Key governance, quotas, and rate limiting.",
+        },
+        metrics: [
+          { label: { es: "Protocolo", en: "Protocol" }, value: "MCP Server" },
+          { label: { es: "Control", en: "Control" }, value: "Redis Quotas" },
+          { label: { es: "Arquitectura", en: "Architecture" }, value: "Hexagonal" },
+        ],
+        achievements: {
+          es: [
+            "Diseño de monorepo pnpm modular (apps/mcp-server, admin-api, admin-cli y paquetes de dominio puro) con TypeORM, migraciones y validación con Zod.",
+            "Implementación de gestión de API Keys, contador de cuotas mensuales, rate limiting y deduplicación de rechazos en Redis (ioredis).",
+            "Configuración multi-empresa con caché en memoria y pruebas automatizadas con Vitest.",
+          ],
+          en: [
+            "Architected a modular pnpm monorepo (apps/mcp-server, admin-api, admin-cli, and pure domain packages) with TypeORM migrations and Zod validation.",
+            "Engineered managed API Keys, monthly quota counters, rate limiting, and rejection deduplication backed by Redis (ioredis).",
+            "Built multi-company configuration caching and automated verification suites with Vitest.",
+          ],
+        },
+        technologies: [
+          "NestJS",
+          "TypeScript",
+          "Redis",
+          "TypeORM",
+          "PostgreSQL",
+          "Docker",
+        ],
+      },
+      {
+        id: "pedbox-payments-grpc-hub",
+        isFeatured: true,
+        type: "production",
+        title: {
+          es: "Hub de Pagos Multi-Pasarela & Integración gRPC",
+          en: "Multi-Gateway Payments Hub & gRPC Integration",
+        },
+        role: {
+          es: "Ingeniero Backend & Integraciones",
+          en: "Backend & Integrations Engineer",
+        },
+        description: {
+          es: "Centralización de pagos de facturas multi-tenant con múltiples pasarelas y conciliación automática en ERP, junto a un servicio intermediario gRPC sobre HTTP/2 entre PedBox y PedBox One.",
+          en: "Centralized multi-tenant invoice payment hub supporting multiple gateways with automated ERP receipt posting, alongside an HTTP/2 gRPC bridge synchronizing PedBox and PedBox One.",
+        },
+        metrics: [
+          { label: { es: "Transporte", en: "Transport" }, value: "gRPC / HTTP2" },
+          { label: { es: "Pagos", en: "Payments" }, value: { es: "Multi-Pasarela", en: "Multi-Gateway" } },
+          { label: { es: "Contratos", en: "Contracts" }, value: "Protobuf v1" },
+        ],
+        achievements: {
+          es: [
+            "Diseño del Hub de Pagos multi-empresa y multi-pasarela (Place to Pay, etc.) con generación automática de recibos en el ERP sin duplicar código por cliente.",
+            "Implementación de monorepo NestJS con contratos Protocol Buffers v1 y comunicación gRPC para resolver mapeos de tenants entre sistemas.",
+          ],
+          en: [
+            "Designed the multi-company, multi-gateway Payments Hub (Place to Pay, etc.) posting approved receipts automatically into client ERPs without code duplication.",
+            "Built a NestJS monorepo with Protocol Buffers v1 contracts and gRPC transport resolving tenant mappings across core platforms.",
+          ],
+        },
+        technologies: [
+          "NestJS",
+          "TypeScript",
+          "PostgreSQL",
+          "Docker",
+          "Node.js",
         ],
       },
       {
@@ -224,18 +308,17 @@ export const EXPERIENCES_DATA: readonly ExperienceItem[] = [
           en: "End-to-end design of the corporate procurement platform for issuing, approving, and auditing national purchases.",
         },
         metrics: [
-          { label: "Tiempo de Gestión", value: "-45%" },
-          { label: "Tiempo Operativo", value: "-60%" },
-          { label: "Relación Proveedor", value: "Trazabilidad 100%" },
+          { label: { es: "Tiempo Operativo", en: "Operational Time" }, value: "-60%" },
+          { label: { es: "Relación Proveedor", en: "Supplier Tracking" }, value: { es: "Trazabilidad 100%", en: "100% Traceability" } },
         ],
         achievements: {
           es: [
-            "Reducción directa del 45% en tiempos de gestión y del 60% en tiempos operativos de todo el flujo de compras corporativas.",
+            "Reducción del 60% en los tiempos operativos del flujo completo de órdenes de compra nacionales.",
             "Canal unificado de comunicación y seguimiento en tiempo real con proveedores nacionales.",
             "Mecanismos de auditoría y flujos de aprobación jerárquica con trazabilidad total.",
           ],
           en: [
-            "Achieved a 45% reduction in management turnaround and 60% cut in operational cycle times across procurement.",
+            "Achieved a 60% reduction in operational cycle times across the national procurement workflow.",
             "Unified real-time communication and tracking channel with national suppliers.",
             "Built hierarchical approval flows and audit logs ensuring 100% operational transparency.",
           ],
@@ -244,7 +327,7 @@ export const EXPERIENCES_DATA: readonly ExperienceItem[] = [
           "Node.js",
           "React",
           "TypeScript",
-          "PostgreSQL",
+          "SQL Server",
           "Docker",
           "Tailwind CSS",
         ],
@@ -266,23 +349,24 @@ export const EXPERIENCES_DATA: readonly ExperienceItem[] = [
           en: "Decoupled microservices architecture for regulatory compliance and workplace risk management.",
         },
         metrics: [
-          { label: "Arquitectura", value: "Microservicios" },
-          { label: "Escalabilidad", value: "Servicios Desacoplados" },
+          { label: { es: "Tiempo de Gestión", en: "Management Time" }, value: "-45%" },
+          { label: { es: "Arquitectura", en: "Architecture" }, value: { es: "Microservicios", en: "Microservices" } },
+          { label: { es: "Escalabilidad", en: "Scalability" }, value: { es: "Servicios Desacoplados", en: "Decoupled Services" } },
         ],
         achievements: {
           es: [
-            "Lideré el diseño y desarrollo de la arquitectura basada en microservicios, asegurando alta cohesión y bajo acoplamiento.",
+            "Reducción del 45% en los tiempos de gestión de Seguridad y Salud en el Trabajo mediante arquitectura de microservicios en NestJS.",
             "Automatización del registro de incidentes, matrices de riesgo y planes de prevención para cumplimiento regulatorio estricto.",
           ],
           en: [
-            "Led the architecture and development using microservices, guaranteeing high cohesion and minimal coupling.",
+            "Reduced Occupational Health & Safety management times by 45% through a decoupled NestJS microservices architecture.",
             "Automated incident reporting, risk matrices, and action plans to meet stringent statutory safety requirements.",
           ],
         },
         technologies: [
           "Microservicios",
           "NestJS",
-          "PostgreSQL",
+          "SQL Server",
           "Docker",
           "React",
           "TypeScript",
@@ -431,5 +515,44 @@ export const EXPERIENCES_DATA: readonly ExperienceItem[] = [
         ],
       },
     ],
+  },
+] as const;
+
+export const EDUCATION_DATA: readonly EducationItem[] = [
+  {
+    id: "ibero-software-engineering",
+    type: "degree",
+    title: {
+      es: "Ingeniería de Software",
+      en: "Software Engineering",
+    },
+    institution: "Corporación Universitaria Iberoamericana",
+    location: "Itagüí, Colombia",
+    badge: {
+      es: "Pregrado",
+      en: "B.S. Degree",
+    },
+    detail: {
+      es: "Arquitectura de software, bases de datos relacionales y ciclo de vida de sistemas.",
+      en: "Software architecture, relational databases, and full systems lifecycle.",
+    },
+  },
+  {
+    id: "english-b2-certification",
+    type: "language",
+    title: {
+      es: "Inglés Profesional y Técnico",
+      en: "Professional & Technical English",
+    },
+    institution: "SMART Academy / Colombo Americano",
+    location: "Itagüí, Colombia",
+    badge: {
+      es: "Nivel B2",
+      en: "B2 Level",
+    },
+    detail: {
+      es: "Comunicación técnica, documentación y colaboración fluida en equipos bilingües.",
+      en: "Technical communication, documentation, and fluent collaboration in bilingual teams.",
+    },
   },
 ] as const;

@@ -5,8 +5,9 @@ import { ThemeScript } from "@/core/components/theme/ThemeScript";
 import { ThemeProvider } from "@/core/components/theme/ThemeProvider";
 
 export const metadata: Metadata = {
-  title: "DevPortfolio | Software Developer",
-  description: "Portafolio profesional de desarrollo de software",
+  title: "Andrés Cardona | Full Stack Software Engineer",
+  description:
+    "Ingeniero de Software Full Stack especializado en Backend, Cloud/DevOps e integración de Inteligencia Artificial.",
   icons: {
     icon: "/icon.svg",
     shortcut: "/icon.svg",

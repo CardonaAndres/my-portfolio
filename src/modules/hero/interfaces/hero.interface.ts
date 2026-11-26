@@ -8,10 +8,10 @@ export interface HeroProps {
 export interface EngineeringPillar {
   id: string;
   number: string;
-  category: string;
+  category: Record<Locale, string>;
   metric: string;
-  highlight?: string;
-  chips: readonly string[];
+  highlight?: Record<Locale, string>;
+  chips: Record<Locale, readonly string[]>;
 }
 
 export interface TechItem {

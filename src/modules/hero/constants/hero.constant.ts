@@ -7,34 +7,70 @@ export const ENGINEERING_PILLARS: readonly EngineeringPillar[] = [
   {
     id: "devops",
     number: "01",
-    category: "DEVOPS & CLOUD",
+    category: {
+      es: "DEVOPS & CLOUD",
+      en: "DEVOPS & CLOUD",
+    },
     metric: "Zero Downtime",
-    highlight: "Infraestructura & CI/CD",
-    chips: ["Docker", "CI/CD Pipelines", "Blue-Green", "Nginx & Linux"],
+    highlight: {
+      es: "Infraestructura & CI/CD",
+      en: "Infrastructure & CI/CD",
+    },
+    chips: {
+      es: ["Docker", "CI/CD Pipelines", "Blue-Green", "Nginx & Linux"],
+      en: ["Docker", "CI/CD Pipelines", "Blue-Green", "Nginx & Linux"],
+    },
   },
   {
     id: "backend",
     number: "02",
-    category: "BACKEND & DATA",
+    category: {
+      es: "BACKEND & DATA",
+      en: "BACKEND & DATA",
+    },
     metric: "Scalable Systems",
-    highlight: "Arquitectura & Colas",
-    chips: ["Microservicios", "NestJS & Node", "PostgreSQL", "Redis & Colas"],
+    highlight: {
+      es: "Arquitectura & Colas",
+      en: "Architecture & Queues",
+    },
+    chips: {
+      es: ["Microservicios", "NestJS & Node", "PostgreSQL", "Redis & Colas"],
+      en: ["Microservices", "NestJS & Node", "PostgreSQL", "Redis & Queues"],
+    },
   },
   {
     id: "ai-first",
     number: "03",
-    category: "AI-FIRST",
+    category: {
+      es: "AI-FIRST",
+      en: "AI-FIRST",
+    },
     metric: "AI Integration",
-    highlight: "Agentes, MCPs & LLMs",
-    chips: ["LLMs & Prompts", "Agentes IA", "MCPs & Tools", "Workflows RAG"],
+    highlight: {
+      es: "Agentes, MCPs & LLMs",
+      en: "Agents, MCPs & LLMs",
+    },
+    chips: {
+      es: ["LLMs & Prompts", "Agentes IA", "MCPs & Tools", "Workflows RAG"],
+      en: ["LLMs & Prompts", "AI Agents", "MCPs & Tools", "RAG Workflows"],
+    },
   },
   {
     id: "impact",
     number: "04",
-    category: "ENTREGA & NEGOCIO",
+    category: {
+      es: "ENTREGA & NEGOCIO",
+      en: "DELIVERY & IMPACT",
+    },
     metric: "End-to-End Product",
-    highlight: "Diseño, Ops & B2 Level",
-    chips: ["Entrega E2E", "Clean Code", "Optimización", "Inglés B2"],
+    highlight: {
+      es: "Diseño, Ops & Nivel B2",
+      en: "Design, Ops & B2 English",
+    },
+    chips: {
+      es: ["Entrega E2E", "Clean Code", "Optimización", "Inglés B2"],
+      en: ["E2E Delivery", "Clean Code", "Optimization", "B2 English"],
+    },
   },
 ] as const;
 

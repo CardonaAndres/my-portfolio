@@ -22,10 +22,21 @@ import { GithubIcon, TechIcon } from "@/core/components/icons";
 import type { ProjectModalProps, ProjectMedia } from "@/modules/projects/interfaces/project.interface";
 
 export const ProjectModal = ({ project, onClose, locale }: ProjectModalProps) => {
+  const [prevProjectId, setPrevProjectId] = useState<string | null>(project?.id ?? null);
   const [activeMediaIndex, setActiveMediaIndex] = useState(0);
   const [isVideoPlaying, setIsVideoPlaying] = useState(true);
   const [isVideoMuted, setIsVideoMuted] = useState(true);
   const [imageError, setImageError] = useState(false);
+
+  // Reiniciar estado multimedia cuando cambia el proyecto seleccionado (sin setState en useEffect)
+  const currentProjectId = project?.id ?? null;
+  if (prevProjectId !== currentProjectId) {
+    setPrevProjectId(currentProjectId);
+    setActiveMediaIndex(0);
+    setIsVideoPlaying(true);
+    setIsVideoMuted(true);
+    setImageError(false);
+  }
 
   // Unificamos la media principal y las fotos/videos de la galería (sin duplicados)
   const rawMedia = project ? [project.media, ...(project.gallery || [])] : [];
@@ -38,11 +49,6 @@ export const ProjectModal = ({ project, onClose, locale }: ProjectModalProps) =>
   // Manejar teclado (Escape para cerrar) y bloqueo del scroll de la página
   useEffect(() => {
     if (!project) return;
-
-    setActiveMediaIndex(0);
-    setIsVideoPlaying(true);
-    setIsVideoMuted(true);
-    setImageError(false);
 
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -256,7 +262,9 @@ export const ProjectModal = ({ project, onClose, locale }: ProjectModalProps) =>
                       <span>
                         {mediaItem.type === "video"
                           ? `Video ${idx + 1}`
-                          : `Foto ${idx + 1}`}
+                          : locale === "es"
+                            ? `Foto ${idx + 1}`
+                            : `Photo ${idx + 1}`}
                       </span>
                     </button>
                   ))}
@@ -268,19 +276,30 @@ export const ProjectModal = ({ project, onClose, locale }: ProjectModalProps) =>
           {/* C. Métricas de Impacto */}
           {project.metrics && project.metrics.length > 0 && (
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
-              {project.metrics.map((metric) => (
-                <div
-                  key={metric.label}
-                  className="rounded-xl border border-border/80 bg-muted/40 dark:bg-[#121824] p-3 text-center flex flex-col justify-center"
-                >
-                  <span className="font-mono text-sm sm:text-base font-bold text-foreground">
-                    {metric.value}
-                  </span>
-                  <span className="font-mono text-[10px] text-muted-foreground uppercase tracking-wider mt-0.5">
-                    {metric.label}
-                  </span>
-                </div>
-              ))}
+              {project.metrics.map((metric, idx) => {
+                const label =
+                  typeof metric.label === "string"
+                    ? metric.label
+                    : metric.label[locale];
+                const value =
+                  typeof metric.value === "string"
+                    ? metric.value
+                    : metric.value[locale];
+
+                return (
+                  <div
+                    key={`${label}-${idx}`}
+                    className="rounded-xl border border-border/80 bg-muted/40 dark:bg-[#121824] p-3 text-center flex flex-col justify-center"
+                  >
+                    <span className="font-mono text-sm sm:text-base font-bold text-foreground">
+                      {value}
+                    </span>
+                    <span className="font-mono text-[10px] text-muted-foreground uppercase tracking-wider mt-0.5">
+                      {label}
+                    </span>
+                  </div>
+                );
+              })}
             </div>
           )}
 

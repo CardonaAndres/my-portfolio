@@ -10,7 +10,7 @@ export const HeroSection = ({ dict, locale }: HeroProps) => {
         <HeroHeader dict={dict} locale={locale} />
 
         {/* 2. Matriz de Tecnologías (Stack Tecnológico) */}
-        <HeroTechStack />
+        <HeroTechStack locale={locale} />
       </div>
     </section>
   );

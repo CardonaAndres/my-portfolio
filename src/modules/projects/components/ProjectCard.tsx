@@ -51,19 +51,30 @@ export const ProjectCard = ({ project, locale, onSelect }: ProjectCardProps) => 
         {/* Métricas Compactas */}
         {project.metrics && project.metrics.length > 0 && (
           <div className="grid grid-cols-3 gap-1.5 pt-1">
-            {project.metrics.map((metric) => (
-              <div
-                key={metric.label}
-                className="rounded-lg border border-border/60 bg-muted/30 dark:bg-[#151b27]/60 px-1 py-1.5 text-center flex flex-col justify-center min-h-[44px]"
-              >
-                <span className="font-mono text-[10px] sm:text-[10.5px] font-bold text-foreground leading-tight whitespace-nowrap">
-                  {metric.value}
-                </span>
-                <span className="font-mono text-[8.5px] sm:text-[9px] text-muted-foreground uppercase tracking-tight mt-0.5 leading-tight whitespace-nowrap">
-                  {metric.label}
-                </span>
-              </div>
-            ))}
+            {project.metrics.map((metric, idx) => {
+              const label =
+                typeof metric.label === "string"
+                  ? metric.label
+                  : metric.label[locale];
+              const value =
+                typeof metric.value === "string"
+                  ? metric.value
+                  : metric.value[locale];
+
+              return (
+                <div
+                  key={`${label}-${idx}`}
+                  className="rounded-lg border border-border/60 bg-muted/30 dark:bg-[#151b27]/60 px-1 py-1.5 text-center flex flex-col justify-center min-h-[44px]"
+                >
+                  <span className="font-mono text-[10px] sm:text-[10.5px] font-bold text-foreground leading-tight whitespace-nowrap">
+                    {value}
+                  </span>
+                  <span className="font-mono text-[8.5px] sm:text-[9px] text-muted-foreground uppercase tracking-tight mt-0.5 leading-tight whitespace-nowrap">
+                    {label}
+                  </span>
+                </div>
+              );
+            })}
           </div>
         )}
       </div>

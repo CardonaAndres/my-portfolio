@@ -26,7 +26,7 @@ export const HeroPillars = ({
                 : "Engineering Capabilities"}
             </span>
             <span className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
-              [ Core &amp; Métricas ]
+              {locale === "es" ? "[ Core & Métricas ]" : "[ Core & Metrics ]"}
             </span>
           </div>
         </div>
@@ -50,7 +50,7 @@ export const HeroPillars = ({
               <div className="flex items-center justify-between sm:justify-start gap-2">
                 <div className="flex items-center gap-1.5 text-xs font-mono text-blue-600 dark:text-blue-400 font-semibold">
                   <span>
-                    {pillar.number} {"//"} {pillar.category}
+                    {pillar.number} {"//"} {pillar.category[locale]}
                   </span>
                   {isAi && (
                     <Sparkles className="w-3.5 h-3.5 text-blue-500 shrink-0" />
@@ -69,13 +69,15 @@ export const HeroPillars = ({
               </span>
 
               {/* Subtítulo / Foco */}
-              <p className="text-xs text-muted-foreground leading-snug">
-                {pillar.highlight}
-              </p>
+              {pillar.highlight && (
+                <p className="text-xs text-muted-foreground leading-snug">
+                  {pillar.highlight[locale]}
+                </p>
+              )}
 
               {/* Tecnologías como tags mono con separadores atómicos (evita palabras huérfanas) */}
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 pt-1.5 border-t border-border/40 text-[11px] font-mono text-muted-foreground/80 leading-relaxed">
-                {pillar.chips.map((chip, index) => (
+                {pillar.chips[locale].map((chip, index) => (
                   <span
                     key={chip}
                     className="inline-flex items-center gap-2 whitespace-nowrap"
@@ -83,7 +85,7 @@ export const HeroPillars = ({
                     <span className="hover:text-foreground transition-colors">
                       {chip}
                     </span>
-                    {index < pillar.chips.length - 1 && (
+                    {index < pillar.chips[locale].length - 1 && (
                       <span className="text-muted-foreground/40 select-none">
                         ·
                       </span>

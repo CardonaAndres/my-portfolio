@@ -37,7 +37,9 @@ export const ProjectsAvatarCard = ({ locale }: ProjectsAvatarCardProps) => {
           {/* Badge 1 (Superior Izquierdo elevado sobre los corchetes y CI/CD): Innovación & R&D */}
           <div className="inline-flex absolute -top-8 sm:-top-9 -left-2 sm:-left-4 z-20 items-center gap-1.5 px-2.5 py-1 rounded-xl bg-card/95 dark:bg-[#0c121e]/95 backdrop-blur-md border border-border/80 font-mono text-[9.5px] sm:text-[10px] text-foreground shadow-md select-none -rotate-2 hover:rotate-0 hover:border-amber-500/40 transition-all">
             <Lightbulb className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-            <span className="font-semibold text-foreground">Innovación &amp; R&amp;D</span>
+            <span className="font-semibold text-foreground">
+              {locale === "es" ? "Innovación & R&D" : "Innovation & R&D"}
+            </span>
           </div>
 
           {/* Badge 2 (Superior Derecho elevado por encima de Docker y el bombillo): Casos Reales */}

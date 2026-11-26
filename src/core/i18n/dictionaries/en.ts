@@ -54,6 +54,6 @@ export const enDictionary: Dictionary = {
   },
   footer: {
     rights: "All rights reserved.",
-    designedWith: "Designed and built with Next.js and Tailwind CSS.",
+    designedWith: "Clean architecture, scalable systems & AI-First engineering.",
   },
 };

@@ -5,6 +5,7 @@ import type { Locale } from "@/core/interfaces/i18n.interface";
 import { HeroPillars } from "@/modules/hero";
 import { EXPERIENCES_DATA } from "@/modules/experience/constants/experience.constant";
 import { ExperienceCard } from "@/modules/experience/components/ExperienceCard";
+import { EducationStrip } from "@/modules/experience/components/EducationStrip";
 import { ChevronsUpDown } from "lucide-react";
 
 interface ExperienceSectionProps {
@@ -44,11 +45,11 @@ export const ExperienceSection = ({ locale }: ExperienceSectionProps) => {
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2 sm:gap-2.5">
               <span className="font-mono text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
-                {"//"} 03. EXPERIENCIA
+                {locale === "es" ? "// 03. EXPERIENCIA" : "// 03. EXPERIENCE"}
               </span>
               <span className="text-border hidden sm:inline-block">|</span>
               <span className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
-                +3 Años
+                {locale === "es" ? "+3 Años" : "+3 Years"}
               </span>
             </div>
 
@@ -101,6 +102,9 @@ export const ExperienceSection = ({ locale }: ExperienceSectionProps) => {
             />
           ))}
         </div>
+
+        {/* 3. Educación & Nivel de Inglés */}
+        <EducationStrip locale={locale} />
       </div>
     </section>
   );

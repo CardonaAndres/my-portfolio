@@ -1,8 +1,10 @@
 import type { Locale } from "@/core/interfaces/i18n.interface";
 
+export type LocalizedExperienceMetricText = string | Record<Locale, string>;
+
 export interface ExperienceMetric {
-  label: string;
-  value: string;
+  label: LocalizedExperienceMetricText;
+  value: LocalizedExperienceMetricText;
 }
 
 export interface ExperienceProduct {
@@ -52,6 +54,25 @@ export interface ExperienceItem {
     en: string;
   };
   products: ExperienceProduct[];
+}
+
+export interface EducationItem {
+  id: string;
+  type: "degree" | "language";
+  title: {
+    es: string;
+    en: string;
+  };
+  institution: string;
+  location: string;
+  badge: {
+    es: string;
+    en: string;
+  };
+  detail: {
+    es: string;
+    en: string;
+  };
 }
 
 export interface ExperienceSectionProps {
