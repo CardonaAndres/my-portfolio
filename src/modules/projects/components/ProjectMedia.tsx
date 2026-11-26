@@ -93,6 +93,7 @@ export const ProjectMedia = ({ media, className = "", isFeatured = false }: Proj
               src={media.url}
               alt={media.alt}
               fill
+              unoptimized={media.url.endsWith(".svg")}
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               className={
                 media.fit === "contain"

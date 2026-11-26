@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#1e293b" opacity="0.7" />
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6" />
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" fill="#080c14" />
+  <rect width="960" height="540" fill="url(#grid)" />
+
+  <!-- Header -->
+  <rect x="32" y="24" width="896" height="52" rx="12" fill="#0d1424" stroke="#1e293b" />
+  <circle cx="54" cy="50" r="5" fill="#10b981" />
+  <text x="70" y="47" fill="#f1f5f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700">PEDBOX AI // MCP SERVER &amp; HEXAGONAL PLATFORM</text>
+  <text x="70" y="64" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">pnpm Monorepo · NestJS · Redis Quotas · TypeORM · Zod · Vitest</text>
+  <rect x="780" y="38" width="132" height="24" rx="12" fill="#172554" stroke="#2563eb" />
+  <text x="846" y="54" text-anchor="middle" fill="#60a5fa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">MULTI-TENANT AI</text>
+
+  <!-- Col 1: AI Agents & Admin -->
+  <rect x="32" y="108" width="188" height="156" rx="12" fill="#0d1424" stroke="#1e293b" />
+  <text x="48" y="132" fill="#60a5fa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">01 // CLIENTS</text>
+  <rect x="48" y="148" width="156" height="44" rx="8" fill="#111a2e" stroke="#2563eb" />
+  <text x="126" y="168" text-anchor="middle" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="13" font-weight="600">AI Agents &amp; LLMs</text>
+  <text x="126" y="183" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">MCP Tool Calls</text>
+  <rect x="48" y="204" width="156" height="44" rx="8" fill="#111a2e" stroke="#1e293b" />
+  <text x="126" y="224" text-anchor="middle" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Admin API / CLI</text>
+  <text x="126" y="239" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Keys &amp; Plan Control</text>
+
+  <!-- Col 2: MCP Server + Redis Guard -->
+  <rect x="260" y="108" width="236" height="296" rx="12" fill="#0d1424" stroke="#2563eb" stroke-width="1.5" />
+  <text x="276" y="132" fill="#60a5fa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">02 // APPS/MCP-SERVER (NESTJS)</text>
+
+  <rect x="276" y="148" width="204" height="62" rx="8" fill="#111a2e" stroke="#1e293b" />
+  <text x="290" y="170" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Auth &amp; Scope Guard</text>
+  <text x="290" y="187" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">CryptoApiKeyAdapter · Zod Env</text>
+  <text x="290" y="201" fill="#10b981" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">● Tenant Isolation Enforced</text>
+
+  <rect x="276" y="224" width="204" height="78" rx="8" fill="#111a2e" stroke="#3b82f6" />
+  <text x="290" y="246" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Redis Traffic Control</text>
+  <text x="290" y="263" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">• RedisRateLimiter (ioredis)</text>
+  <text x="290" y="277" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">• MonthlyQuotaCounter</text>
+  <text x="290" y="291" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">• RejectionDeduplicator</text>
+
+  <rect x="276" y="316" width="204" height="70" rx="8" fill="#111a2e" stroke="#1e293b" />
+  <text x="290" y="338" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Usage Metering</text>
+  <text x="290" y="355" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">UsageMeterService</text>
+  <text x="290" y="371" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Per-Company Event Store</text>
+
+  <!-- Col 3: Hexagonal Domain Packages -->
+  <rect x="536" y="108" width="184" height="296" rx="12" fill="#0d1424" stroke="#1e293b" />
+  <text x="552" y="132" fill="#60a5fa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">03 // PURE DOMAIN</text>
+
+  <rect x="552" y="148" width="152" height="58" rx="8" fill="#111a2e" stroke="#1e293b" />
+  <text x="628" y="172" text-anchor="middle" fill="#f1f5f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">packages/shared</text>
+  <text x="628" y="190" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Types · Ports · Zod</text>
+
+  <rect x="552" y="220" width="152" height="72" rx="8" fill="#111a2e" stroke="#1e293b" />
+  <text x="628" y="246" text-anchor="middle" fill="#f1f5f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">packages/api-keys</text>
+  <text x="628" y="264" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Lifecycle · Scopes</text>
+  <text x="628" y="278" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Monthly Windows</text>
+
+  <rect x="552" y="306" width="152" height="80" rx="8" fill="#111a2e" stroke="#1e293b" />
+  <text x="628" y="336" text-anchor="middle" fill="#f1f5f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">packages/usage</text>
+  <text x="628" y="354" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Zero Framework</text>
+  <text x="628" y="368" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">100% Unit Tested</text>
+
+  <!-- Col 4: Infrastructure -->
+  <rect x="756" y="108" width="172" height="296" rx="12" fill="#0d1424" stroke="#1e293b" />
+  <text x="772" y="132" fill="#60a5fa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">04 // CORE INFRA</text>
+
+  <rect x="772" y="148" width="140" height="72" rx="8" fill="#111a2e" stroke="#1e293b" />
+  <text x="842" y="174" text-anchor="middle" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="13" font-weight="600">PostgreSQL</text>
+  <text x="842" y="191" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">TypeORM Migrations</text>
+  <text x="842" y="205" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">30s Config Cache</text>
+
+  <rect x="772" y="236" width="140" height="72" rx="8" fill="#111a2e" stroke="#1e293b" />
+  <text x="842" y="262" text-anchor="middle" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Redis Cluster</text>
+  <text x="842" y="279" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Rate Limit &amp; Quotas</text>
+  <text x="842" y="293" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Low-Latency State</text>
+
+  <rect x="772" y="324" width="140" height="62" rx="8" fill="#111a2e" stroke="#1e293b" />
+  <text x="842" y="349" text-anchor="middle" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Audit Event Store</text>
+  <text x="842" y="367" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Key &amp; Usage Logs</text>
+
+  <!-- Arrows -->
+  <line x1="220" y1="170" x2="256" y2="170" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="220" y1="226" x2="256" y2="226" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-muted)" />
+  <line x1="496" y1="256" x2="532" y2="256" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="720" y1="184" x2="752" y2="184" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="720" y1="272" x2="752" y2="272" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="720" y1="354" x2="752" y2="354" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow-muted)" />
+
+  <!-- Bottom Telemetry Bar -->
+  <rect x="32" y="436" width="896" height="72" rx="12" fill="#0d1424" stroke="#1e293b" />
+  <text x="56" y="464" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">ARCHITECTURE GUARANTEES</text>
+  <text x="56" y="488" fill="#f1f5f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">Hexagonal Boundaries  ·  Zero Framework Coupling in Domain  ·  Per-Tenant Quotas  ·  Vitest Verified</text>
+</svg>

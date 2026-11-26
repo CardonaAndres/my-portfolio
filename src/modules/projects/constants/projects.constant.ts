@@ -51,9 +51,10 @@ export const PROJECTS_DATA: readonly ProjectItem[] = [
     },
     media: {
       type: "image",
-      url: "/imgs/stack-img.png", // TODO: reemplazar por diagrama de arquitectura en S3
-      alt: "PedBox AI - Plataforma IA y Servidor MCP Multi-Tenant",
+      url: "/imgs/diagrams/pedbox-ia-mcp.svg",
+      alt: "PedBox AI - Arquitectura Plataforma IA y Servidor MCP Multi-Tenant",
       aspectRatio: "16/9",
+      fit: "contain",
     },
     gallery: [],
     technologies: [
@@ -126,9 +127,10 @@ export const PROJECTS_DATA: readonly ProjectItem[] = [
     },
     media: {
       type: "image",
-      url: "/imgs/project-img.png", // TODO: reemplazar por captura o diagrama en S3
-      alt: "E-commerce B2C Multi-Tenant White-Label",
+      url: "/imgs/diagrams/pedbox-b2c-bluegreen.svg",
+      alt: "E-commerce B2C Multi-Tenant & Arquitectura Blue-Green",
       aspectRatio: "16/9",
+      fit: "contain",
     },
     gallery: [],
     technologies: [
@@ -439,9 +441,10 @@ export const PROJECTS_DATA: readonly ProjectItem[] = [
     },
     media: {
       type: "image",
-      url: "/imgs/stack-img.png", // Imagen preview principal de la card (o pega tu URL de S3)
+      url: "/imgs/diagrams/monitoring-observability.svg",
       alt: "Stack de Observabilidad y Telemetría Distribuida",
       aspectRatio: "16/9",
+      fit: "contain",
     },
     // Galería multimedia para el Modal: puedes añadir todas las fotos y videos desde tu S3 aquí
     gallery: [
@@ -537,9 +540,10 @@ export const PROJECTS_DATA: readonly ProjectItem[] = [
     },
     media: {
       type: "image",
-      url: "/imgs/stack-img.png", // Imagen preview principal de la card (o pega tu URL de S3)
+      url: "/imgs/diagrams/stackstore-s3.svg",
       alt: "StackStore: Almacenamiento de Objetos S3 en Rust",
       aspectRatio: "16/9",
+      fit: "contain",
     },
     // Galería multimedia para el Modal: puedes añadir todas las fotos y videos desde tu S3 aquí
     gallery: [
@@ -630,9 +634,10 @@ export const PROJECTS_DATA: readonly ProjectItem[] = [
     },
     media: {
       type: "image",
-      url: "/imgs/stack-img.png", // TODO: reemplazar por diagrama de arquitectura en S3
+      url: "/imgs/diagrams/pedbox-payments-hub.svg",
       alt: "PedBox Payments Hub - Arquitectura Multi-Pasarela",
       aspectRatio: "16/9",
+      fit: "contain",
     },
     gallery: [],
     technologies: ["NestJS", "React", "TypeScript", "PostgreSQL", "Docker"],
@@ -696,9 +701,10 @@ export const PROJECTS_DATA: readonly ProjectItem[] = [
     },
     media: {
       type: "image",
-      url: "/imgs/stack-img.png", // TODO: reemplazar por diagrama gRPC en S3
+      url: "/imgs/diagrams/pedbox-integration-grpc.svg",
       alt: "PedBox Integration Service - Arquitectura gRPC",
       aspectRatio: "16/9",
+      fit: "contain",
     },
     gallery: [],
     technologies: ["NestJS", "TypeScript", "PostgreSQL", "Docker", "Node.js"],
@@ -762,9 +768,10 @@ export const PROJECTS_DATA: readonly ProjectItem[] = [
     },
     media: {
       type: "image",
-      url: "/imgs/project-img.png", // TODO: reemplazar por captura o diagrama en S3
-      alt: "GACM - Sistema de Liquidación de Acuerdos Comerciales",
+      url: "/imgs/diagrams/cipa-gacm.svg",
+      alt: "GACM - Arquitectura Sistema de Liquidación de Acuerdos Comerciales",
       aspectRatio: "16/9",
+      fit: "contain",
     },
     gallery: [],
     technologies: [

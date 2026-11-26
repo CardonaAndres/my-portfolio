@@ -9,7 +9,7 @@ interface ProjectsHeaderProps {
 
 export const ProjectsHeader = ({ locale, totalProjects }: ProjectsHeaderProps) => {
   return (
-    <div className="flex flex-col gap-3.5 sm:gap-4">
+    <div className="flex flex-col gap-2 border-b border-border/70 pb-3.5">
       {/* 1. Fila Superior: Kicker + Total de proyectos */}
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2 sm:gap-2.5">
@@ -29,17 +29,17 @@ export const ProjectsHeader = ({ locale, totalProjects }: ProjectsHeaderProps) =
         </span>
       </div>
 
-      {/* 2. Título Editorial y Subtítulo */}
-      <div className="flex flex-col gap-1">
-        <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-foreground">
+      {/* 2. Título Editorial y Subtítulo en línea en desktop */}
+      <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4">
+        <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
           {locale === "es"
             ? "Sistemas de Alto Impacto & Arquitectura"
             : "High-Impact Systems & Architecture"}
         </h2>
-        <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+        <p className="text-xs sm:text-sm text-muted-foreground leading-snug max-w-md">
           {locale === "es"
-            ? "Plataformas multi-tenant, pipelines de IA y arquitecturas distribuidas con alta disponibilidad."
-            : "Multi-tenant platforms, AI pipelines, and high-availability distributed architectures."}
+            ? "Plataformas multi-tenant, pipelines de IA y arquitecturas distribuidas."
+            : "Multi-tenant platforms, AI pipelines, and distributed architectures."}
         </p>
       </div>
     </div>

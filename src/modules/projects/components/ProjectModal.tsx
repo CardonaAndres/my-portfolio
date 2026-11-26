@@ -210,6 +210,7 @@ export const ProjectModal = ({ project, onClose, locale }: ProjectModalProps) =>
                         src={currentMedia.url}
                         alt={currentMedia.alt}
                         fill
+                        unoptimized={currentMedia.url.endsWith(".svg")}
                         sizes="(max-width: 1024px) 100vw, 850px"
                         className="object-contain select-none p-1"
                         onError={() => setImageError(true)}

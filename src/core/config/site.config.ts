@@ -10,7 +10,7 @@ export const SITE_CONFIG = {
   phone: "+57 301 252 4648",
   links: {
     github: "https://github.com/CardonaAndres",
-    linkedin: "https://www.linkedin.com/in/andres-cardona-dev",
+    linkedin: "https://www.linkedin.com/in/andr%C3%A9s-cardona-18418a206",
     email: "mailto:11cardona31@gmail.com",
   },
 } as const;

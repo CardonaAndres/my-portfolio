@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#1e293b" opacity="0.7" />
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6" />
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" fill="#080c14" />
+  <rect width="960" height="540" fill="url(#grid)" />
+
+  <!-- Header -->
+  <rect x="32" y="24" width="896" height="52" rx="12" fill="#0d1424" stroke="#1e293b" />
+  <circle cx="54" cy="50" r="5" fill="#10b981" />
+  <text x="70" y="47" fill="#f1f5f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700">PEDBOX INTEGRATION SERVICE // NESTJS MONOREPO gRPC</text>
+  <text x="70" y="64" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">HTTP/2 · Protocol Buffers v1 · Tenant UUID ↔ INT Mapping · PostgreSQL · Vitest</text>
+  <rect x="780" y="38" width="132" height="24" rx="12" fill="#172554" stroke="#2563eb" />
+  <text x="846" y="54" text-anchor="middle" fill="#60a5fa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">gRPC / HTTP2</text>
+
+  <!-- Left: PedBox One -->
+  <rect x="32" y="132" width="208" height="220" rx="12" fill="#0d1424" stroke="#1e293b" />
+  <text x="50" y="160" fill="#60a5fa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">CLOUD ERP</text>
+  <text x="50" y="192" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="18" font-weight="700">PedBox One</text>
+  <rect x="50" y="212" width="172" height="52" rx="8" fill="#111a2e" stroke="#2563eb" />
+  <text x="136" y="235" text-anchor="middle" fill="#60a5fa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">Tenant: UUID</text>
+  <text x="136" y="252" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Modern Domain Model</text>
+  <text x="50" y="302" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Port :50051</text>
+  <text x="50" y="322" fill="#10b981" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">● gRPC Client / Server</text>
+
+  <!-- Center: Integration Service -->
+  <rect x="312" y="112" width="336" height="264" rx="12" fill="#0d1424" stroke="#2563eb" stroke-width="1.5" />
+  <text x="332" y="140" fill="#60a5fa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">INTERMEDIARY MONOREPO (NESTJS)</text>
+
+  <rect x="332" y="156" width="140" height="72" rx="8" fill="#111a2e" stroke="#1e293b" />
+  <text x="402" y="184" text-anchor="middle" fill="#f1f5f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">apps/pedbox-one</text>
+  <text x="402" y="203" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">gRPC :50051</text>
+
+  <rect x="488" y="156" width="140" height="72" rx="8" fill="#111a2e" stroke="#1e293b" />
+  <text x="558" y="184" text-anchor="middle" fill="#f1f5f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">apps/pedbox</text>
+  <text x="558" y="203" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">gRPC :50052</text>
+
+  <rect x="332" y="244" width="296" height="52" rx="8" fill="#111a2e" stroke="#3b82f6" />
+  <text x="480" y="267" text-anchor="middle" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="13" font-weight="600">libs/contracts — Protocol Buffers v1</text>
+  <text x="480" y="284" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Strict Schema Normalization &amp; Versioning</text>
+
+  <rect x="332" y="308" width="296" height="52" rx="8" fill="#111a2e" stroke="#1e293b" />
+  <text x="480" y="331" text-anchor="middle" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="13" font-weight="600">PostgreSQL Tenant Mapping Store</text>
+  <text x="480" y="348" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Resolves UUID ↔ INT Identifiers</text>
+
+  <!-- Right: PedBox Core -->
+  <rect x="720" y="132" width="208" height="220" rx="12" fill="#0d1424" stroke="#1e293b" />
+  <text x="738" y="160" fill="#60a5fa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">COMMERCIAL CORE</text>
+  <text x="738" y="192" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="18" font-weight="700">PedBox</text>
+  <rect x="738" y="212" width="172" height="52" rx="8" fill="#111a2e" stroke="#1e293b" />
+  <text x="824" y="235" text-anchor="middle" fill="#f1f5f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">Tenant: INT</text>
+  <text x="824" y="252" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Legacy Commercial DB</text>
+  <text x="738" y="302" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Port :50052</text>
+  <text x="738" y="322" fill="#10b981" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">● Bidirectional Sync</text>
+
+  <!-- Arrows -->
+  <line x1="240" y1="240" x2="308" y2="240" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)" />
+  <text x="276" y="226" text-anchor="middle" fill="#60a5fa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">HTTP/2</text>
+  <line x1="652" y1="240" x2="716" y2="240" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)" />
+  <text x="684" y="226" text-anchor="middle" fill="#60a5fa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">HTTP/2</text>
+
+  <!-- Quality / Vitest Strip -->
+  <rect x="32" y="410" width="896" height="98" rx="12" fill="#0d1424" stroke="#1e293b" />
+  <text x="56" y="438" fill="#60a5fa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">AUTOMATED VERIFICATION SUITES (VITEST + OXLINT)</text>
+  <rect x="56" y="452" width="196" height="38" rx="8" fill="#111a2e" stroke="#10b981" />
+  <text x="154" y="476" text-anchor="middle" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">✓ vitest.config (Unit)</text>
+  <rect x="272" y="452" width="204" height="38" rx="8" fill="#111a2e" stroke="#10b981" />
+  <text x="374" y="476" text-anchor="middle" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">✓ vitest.integration</text>
+  <rect x="496" y="452" width="196" height="38" rx="8" fill="#111a2e" stroke="#10b981" />
+  <text x="594" y="476" text-anchor="middle" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">✓ vitest.e2e</text>
+  <rect x="712" y="452" width="192" height="38" rx="8" fill="#111a2e" stroke="#10b981" />
+  <text x="808" y="476" text-anchor="middle" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">✓ vitest.load</text>
+</svg>

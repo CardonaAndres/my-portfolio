@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#1e293b" opacity="0.7" />
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" fill="#080c14" />
+  <rect width="960" height="540" fill="url(#grid)" />
+
+  <!-- Header -->
+  <rect x="32" y="24" width="896" height="52" rx="12" fill="#0d1424" stroke="#1e293b" />
+  <circle cx="54" cy="50" r="5" fill="#10b981" />
+  <text x="70" y="47" fill="#f1f5f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700">E-COMMERCE B2C MULTI-TENANT // BLUE-GREEN ZERO DOWNTIME</text>
+  <text x="70" y="64" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">React + MUI · NestJS · Docker Blue-Green · Nginx Switch · Redis Cache &amp; Queues</text>
+  <rect x="780" y="38" width="132" height="24" rx="12" fill="#064e3b" stroke="#10b981" />
+  <text x="846" y="54" text-anchor="middle" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">0ms DOWNTIME</text>
+
+  <!-- Tenants -->
+  <rect x="32" y="108" width="176" height="288" rx="12" fill="#0d1424" stroke="#1e293b" />
+  <text x="48" y="132" fill="#60a5fa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">WHITE-LABEL DOMAINS</text>
+  <rect x="48" y="150" width="144" height="52" rx="8" fill="#111a2e" stroke="#1e293b" />
+  <text x="120" y="172" text-anchor="middle" fill="#f1f5f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">brand-a.store</text>
+  <text x="120" y="189" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Theme + Catalog A</text>
+  <rect x="48" y="216" width="144" height="52" rx="8" fill="#111a2e" stroke="#1e293b" />
+  <text x="120" y="238" text-anchor="middle" fill="#f1f5f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">brand-b.store</text>
+  <text x="120" y="255" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Theme + Catalog B</text>
+  <rect x="48" y="282" width="144" height="52" rx="8" fill="#111a2e" stroke="#1e293b" />
+  <text x="120" y="304" text-anchor="middle" fill="#f1f5f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">brand-n.store</text>
+  <text x="120" y="321" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">CMS Tokens + Dark</text>
+  <text x="120" y="366" text-anchor="middle" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Single Codebase</text>
+
+  <!-- Nginx Proxy -->
+  <rect x="244" y="168" width="144" height="168" rx="12" fill="#0d1424" stroke="#2563eb" stroke-width="1.5" />
+  <text x="316" y="196" text-anchor="middle" fill="#60a5fa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">NGINX PROXY</text>
+  <rect x="260" y="212" width="112" height="50" rx="8" fill="#111a2e" stroke="#1e293b" />
+  <text x="316" y="233" text-anchor="middle" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="12" font-weight="600">TLS + Routing</text>
+  <text x="316" y="249" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Instant Cutover</text>
+  <text x="316" y="294" text-anchor="middle" fill="#10b981" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">● Healthchecked</text>
+  <text x="316" y="314" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Atomic Upstream</text>
+
+  <!-- Blue & Green Stacks -->
+  <rect x="428" y="108" width="260" height="132" rx="12" fill="#0d1424" stroke="#2563eb" stroke-width="1.5" />
+  <circle cx="448" cy="130" r="5" fill="#3b82f6" />
+  <text x="462" y="134" fill="#60a5fa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">BLUE ENVIRONMENT (ACTIVE)</text>
+  <rect x="444" y="148" width="108" height="72" rx="8" fill="#111a2e" stroke="#1e293b" />
+  <text x="498" y="176" text-anchor="middle" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="12" font-weight="600">React + MUI</text>
+  <text x="498" y="194" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Dynamic Theme</text>
+  <rect x="564" y="148" width="108" height="72" rx="8" fill="#111a2e" stroke="#1e293b" />
+  <text x="618" y="176" text-anchor="middle" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="12" font-weight="600">NestJS API</text>
+  <text x="618" y="194" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Docker v2.4</text>
+
+  <rect x="428" y="264" width="260" height="132" rx="12" fill="#0d1424" stroke="#10b981" stroke-width="1.5" />
+  <circle cx="448" cy="286" r="5" fill="#10b981" />
+  <text x="462" y="290" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">GREEN ENVIRONMENT (NEXT)</text>
+  <rect x="444" y="304" width="108" height="72" rx="8" fill="#111a2e" stroke="#1e293b" />
+  <text x="498" y="332" text-anchor="middle" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="12" font-weight="600">React + MUI</text>
+  <text x="498" y="350" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Pre-warmed</text>
+  <rect x="564" y="304" width="108" height="72" rx="8" fill="#111a2e" stroke="#1e293b" />
+  <text x="618" y="332" text-anchor="middle" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="12" font-weight="600">NestJS API</text>
+  <text x="618" y="350" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Docker v2.5</text>
+
+  <!-- Shared Data Layer -->
+  <rect x="728" y="108" width="200" height="288" rx="12" fill="#0d1424" stroke="#1e293b" />
+  <text x="744" y="132" fill="#60a5fa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">SHARED DATA &amp; QUEUES</text>
+  <rect x="744" y="152" width="168" height="96" rx="8" fill="#111a2e" stroke="#2563eb" />
+  <text x="828" y="180" text-anchor="middle" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Redis</text>
+  <text x="828" y="199" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Catalog &amp; Session Cache</text>
+  <text x="828" y="216" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Async Processing Queues</text>
+
+  <rect x="744" y="268" width="168" height="106" rx="8" fill="#111a2e" stroke="#1e293b" />
+  <text x="828" y="300" text-anchor="middle" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="13" font-weight="600">PostgreSQL</text>
+  <text x="828" y="319" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Multi-Tenant Isolation</text>
+  <text x="828" y="336" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Orders · Stock · Config</text>
+
+  <!-- Arrows -->
+  <line x1="208" y1="252" x2="240" y2="252" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="388" y1="210" x2="424" y2="180" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="388" y1="294" x2="424" y2="324" stroke="#10b981" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow-green)" />
+  <line x1="688" y1="184" x2="724" y2="196" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="688" y1="330" x2="724" y2="318" stroke="#10b981" stroke-width="2" marker-end="url(#arrow-green)" />
+
+  <!-- CI/CD Footer -->
+  <rect x="32" y="424" width="896" height="84" rx="12" fill="#0d1424" stroke="#1e293b" />
+  <text x="56" y="452" fill="#60a5fa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">GITHUB ACTIONS CI/CD PIPELINE</text>
+  <text x="56" y="480" fill="#f1f5f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">1. Build &amp; Test  →  2. Deploy Idle Slot (Green)  →  3. Healthcheck /ready  →  4. Nginx Atomic Switch  →  5. Instant Rollback Ready</text>
+</svg>
