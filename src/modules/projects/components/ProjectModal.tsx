@@ -73,14 +73,12 @@ export const ProjectModal = ({ project, onClose, locale }: ProjectModalProps) =>
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-project-title"
-      style={{ colorScheme: "dark" }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-6 bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
       onClick={onClose}
     >
-      {/* Estilos CSS estrictos para eliminar la barra blanca y flechas de Windows en Chromium */}
+      {/* Estilos CSS para scrollbar limpio en Chromium/Firefox */}
       <style>{`
         .modal-scroll-area {
-          color-scheme: dark !important;
           scrollbar-width: thin !important;
           scrollbar-color: rgba(59, 130, 246, 0.45) transparent !important;
         }
@@ -112,20 +110,19 @@ export const ProjectModal = ({ project, onClose, locale }: ProjectModalProps) =>
       `}</style>
 
       <div
-        style={{ colorScheme: "dark" }}
         className="relative w-full max-w-4xl max-h-[92vh] flex flex-col rounded-2xl border border-blue-500/40 bg-card dark:bg-[#0a0f19] shadow-2xl shadow-blue-500/10 overflow-hidden animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* 1. Barra Superior Fija: Categoría, Año, Estado y Botón Cerrar */}
-        <div className="flex items-center justify-between px-5 py-3.5 border-b border-border/70 bg-card/95 dark:bg-[#0c121e]/95 backdrop-blur-md sticky top-0 z-20">
-          <div className="flex items-center gap-2.5">
-            <span className="font-mono text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+        <div className="flex items-center justify-between gap-2 px-4 sm:px-5 py-3 sm:py-3.5 border-b border-border/70 bg-card/95 dark:bg-[#0c121e]/95 backdrop-blur-md sticky top-0 z-20">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0">
+            <span className="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
               {project.category}
             </span>
             <span className="text-border">·</span>
-            <span className="font-mono text-xs text-muted-foreground">{project.year}</span>
-            <span className="text-border">·</span>
-            <span className="font-mono text-[10.5px] px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-semibold">
+            <span className="font-mono text-[11px] sm:text-xs text-muted-foreground">{project.year}</span>
+            <span className="text-border hidden min-[380px]:inline">·</span>
+            <span className="font-mono text-[10px] sm:text-[10.5px] px-2 sm:px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-semibold">
               ● {project.status[locale]}
             </span>
           </div>
@@ -134,7 +131,7 @@ export const ProjectModal = ({ project, onClose, locale }: ProjectModalProps) =>
             type="button"
             onClick={onClose}
             aria-label={locale === "es" ? "Cerrar modal" : "Close modal"}
-            className="p-1.5 rounded-lg border border-border/60 bg-muted/40 hover:bg-muted text-muted-foreground hover:text-foreground transition-all cursor-pointer"
+            className="p-1.5 rounded-lg border border-border/60 bg-muted/40 hover:bg-muted text-muted-foreground hover:text-foreground transition-all cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -142,8 +139,7 @@ export const ProjectModal = ({ project, onClose, locale }: ProjectModalProps) =>
 
         {/* 2. Contenido Scrolleable con scrollbar estilizado */}
         <div
-          style={{ colorScheme: "dark" }}
-          className="modal-scroll-area overflow-y-auto p-5 sm:p-6 space-y-5"
+          className="modal-scroll-area overflow-y-auto p-4 sm:p-6 space-y-5"
         >
           {/* A. Encabezado Principal: Título, Tagline y Rol de Ingeniería (VISIBLE PRIMERO) */}
           <div className="space-y-2 border-b border-border/50 pb-4">
@@ -238,7 +234,6 @@ export const ProjectModal = ({ project, onClose, locale }: ProjectModalProps) =>
               {/* Selector de Galería (si hay más de 1 medio) */}
               {allMedia.length > 1 && (
                 <div
-                  style={{ colorScheme: "dark" }}
                   className="modal-scroll-area flex items-center gap-2 overflow-x-auto pb-1 pt-0.5"
                 >
                   {allMedia.map((mediaItem, idx) => (
@@ -393,8 +388,8 @@ export const ProjectModal = ({ project, onClose, locale }: ProjectModalProps) =>
         </div>
 
         {/* 3. Footer Fijo del Modal / Acciones */}
-        <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-t border-border/70 bg-card/95 dark:bg-[#0c121e]/95 backdrop-blur-md">
-          <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 px-4 sm:px-5 py-3 border-t border-border/70 bg-card/95 dark:bg-[#0c121e]/95 backdrop-blur-md">
+          <div className="flex flex-wrap items-center gap-2">
             {project.links.live && (
               <a
                 href={project.links.live}

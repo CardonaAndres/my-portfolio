@@ -71,9 +71,9 @@ export const ProjectsSection = ({ locale }: ProjectsSectionProps) => {
           ? "Proyectos y casos de estudio destacados"
           : "Featured projects and case studies"
       }
-      className="scroll-mt-24 sm:scroll-mt-28 py-10 sm:py-12 border-b border-border/80"
+      className="scroll-mt-24 sm:scroll-mt-28 py-10 sm:py-12 border-b border-border/80 overflow-x-clip"
     >
-      <div className="container mx-auto max-w-5xl lg:max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col gap-6 sm:gap-8">
+      <div className="container mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 flex flex-col gap-6 sm:gap-8">
         {/* 1. Cabecera Editorial Limpia */}
         <ProjectsHeader locale={locale} totalProjects={PROJECTS_DATA.length} />
 
@@ -84,7 +84,7 @@ export const ProjectsSection = ({ locale }: ProjectsSectionProps) => {
             <div className="lg:col-span-7 flex flex-col gap-3">
               {/* Dock Único de Selección + Flechas Prev/Next */}
               {featuredProjects.length > 1 && (
-                <div className="flex items-center justify-between gap-2 p-1 rounded-xl border border-border/80 bg-muted/35 dark:bg-[#0c121e]/80">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-1.5 sm:p-1 rounded-xl border border-border/80 bg-muted/35 dark:bg-[#0c121e]/80">
                   <div
                     role="tablist"
                     aria-label={
@@ -92,7 +92,7 @@ export const ProjectsSection = ({ locale }: ProjectsSectionProps) => {
                         ? "Seleccionar proyecto destacado"
                         : "Select featured project"
                     }
-                    className="grid grid-cols-2 sm:flex sm:flex-1 items-center gap-1"
+                    className="grid grid-cols-2 sm:flex sm:flex-1 w-full items-center gap-1.5 sm:gap-1"
                   >
                     {featuredProjects.map((project, index) => {
                       const isActive = index === safeIndex;
@@ -103,10 +103,10 @@ export const ProjectsSection = ({ locale }: ProjectsSectionProps) => {
                           role="tab"
                           aria-selected={isActive}
                           onClick={() => setActiveFeaturedIndex(index)}
-                          className={`sm:flex-1 px-2.5 py-1.5 rounded-lg font-mono text-[10.5px] text-center transition-all cursor-pointer whitespace-nowrap ${
+                          className={`w-full sm:flex-1 px-3 py-2 sm:px-2.5 sm:py-1.5 rounded-lg font-mono text-[11px] sm:text-[10.5px] text-center transition-all cursor-pointer truncate ${
                             isActive
-                              ? "bg-blue-600 text-white font-semibold shadow-xs"
-                              : "text-muted-foreground hover:text-foreground hover:bg-background/60"
+                              ? "bg-blue-600 text-white font-semibold shadow-sm shadow-blue-600/25 border border-blue-500/40 sm:border-transparent"
+                              : "bg-card/60 sm:bg-transparent border border-border/60 sm:border-transparent text-muted-foreground hover:text-foreground hover:bg-background/70"
                           }`}
                         >
                           {getShortTabLabel(project, locale)}

@@ -64,12 +64,12 @@ export const ProjectCard = ({ project, locale, onSelect }: ProjectCardProps) => 
               return (
                 <div
                   key={`${label}-${idx}`}
-                  className="rounded-lg border border-border/60 bg-muted/30 dark:bg-[#151b27]/60 px-1 py-1.5 text-center flex flex-col justify-center min-h-[44px]"
+                  className="min-w-0 rounded-lg border border-border/60 bg-muted/30 dark:bg-[#151b27]/60 px-1.5 py-1.5 text-center flex flex-col justify-center min-h-[44px]"
                 >
-                  <span className="font-mono text-[10px] sm:text-[10.5px] font-bold text-foreground leading-tight whitespace-nowrap">
+                  <span className="font-mono text-[10px] sm:text-[10.5px] font-bold text-foreground leading-tight truncate">
                     {value}
                   </span>
-                  <span className="font-mono text-[8.5px] sm:text-[9px] text-muted-foreground uppercase tracking-tight mt-0.5 leading-tight whitespace-nowrap">
+                  <span className="font-mono text-[8.5px] sm:text-[9px] text-muted-foreground uppercase tracking-tight mt-0.5 leading-tight truncate">
                     {label}
                   </span>
                 </div>
@@ -100,7 +100,7 @@ export const ProjectCard = ({ project, locale, onSelect }: ProjectCardProps) => 
         </div>
 
         {/* Botones de Acción */}
-        <div className="flex items-center justify-between gap-2 pt-1 font-mono text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 font-mono text-xs">
           <button
             type="button"
             onClick={(e) => {

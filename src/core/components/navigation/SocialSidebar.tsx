@@ -6,7 +6,7 @@ export const SocialSidebar = () => {
   return (
     <aside
       aria-label="Enlaces sociales laterales"
-      className="fixed bottom-0 left-6 z-40 hidden lg:flex flex-col items-center gap-5"
+      className="fixed bottom-0 left-5 z-40 hidden xl:flex flex-col items-center gap-5"
     >
       <a
         href={SITE_CONFIG.links.github}

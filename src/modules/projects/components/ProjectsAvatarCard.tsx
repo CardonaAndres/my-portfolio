@@ -11,8 +11,8 @@ interface ProjectsAvatarCardProps {
 export const ProjectsAvatarCard = ({ locale }: ProjectsAvatarCardProps) => {
   return (
     <div className="flex flex-col gap-3 sm:gap-3.5 w-full">
-      {/* 1. Sección Visual del Avatar con Badge de Experiencia y Flotantes Orgánicos */}
-      <div className="relative w-full flex flex-col items-center justify-center pt-2 sm:pt-3 pb-5 select-none">
+      {/* 1. Sección Visual del Avatar con Badges Organizados sin Solapamiento */}
+      <div className="relative w-full flex flex-col items-center justify-center pt-2 pb-2 gap-2.5 select-none">
         {/* Halo de iluminación ambiental dinámico */}
         <div
           aria-hidden="true"
@@ -20,9 +20,9 @@ export const ProjectsAvatarCard = ({ locale }: ProjectsAvatarCardProps) => {
         />
 
         {/* Cápsula de Experiencia Centrada Superior */}
-        <div className="flex items-center justify-center mb-9 sm:mb-10 select-none">
+        <div className="flex items-center justify-center select-none">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/25 text-blue-600 dark:text-blue-400 font-mono text-[10.5px] sm:text-xs font-semibold shadow-xs">
-            <span className="relative flex h-2 w-2">
+            <span className="relative flex h-2 w-2 shrink-0">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500" />
             </span>
@@ -32,25 +32,25 @@ export const ProjectsAvatarCard = ({ locale }: ProjectsAvatarCardProps) => {
           </div>
         </div>
 
-        {/* Contenedor del Avatar 3D con Badges Flotantes Laterales elevados por encima de los iconos */}
-        <div className="relative w-48 h-48 sm:w-52 sm:h-52 lg:w-48 lg:h-48 xl:w-52 xl:h-52 flex items-center justify-center transition-transform duration-500 hover:scale-[1.01]">
-          {/* Badge 1 (Superior Izquierdo elevado sobre los corchetes y CI/CD): Innovación & R&D */}
-          <div className="inline-flex absolute -top-8 sm:-top-9 -left-2 sm:-left-4 z-20 items-center gap-1.5 px-2.5 py-1 rounded-xl bg-card/95 dark:bg-[#0c121e]/95 backdrop-blur-md border border-border/80 font-mono text-[9.5px] sm:text-[10px] text-foreground shadow-md select-none -rotate-2 hover:rotate-0 hover:border-amber-500/40 transition-all">
+        {/* Fila de Badges Superiores en Flujo Limpio (Nunca colisionan) */}
+        <div className="flex flex-wrap items-center justify-center gap-2 z-20">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-card/95 dark:bg-[#0c121e]/95 backdrop-blur-md border border-border/80 font-mono text-[10px] text-foreground shadow-sm hover:border-amber-500/40 transition-colors">
             <Lightbulb className="w-3.5 h-3.5 text-amber-500 shrink-0" />
             <span className="font-semibold text-foreground">
               {locale === "es" ? "Innovación & R&D" : "Innovation & R&D"}
             </span>
           </div>
 
-          {/* Badge 2 (Superior Derecho elevado por encima de Docker y el bombillo): Casos Reales */}
-          <div className="inline-flex absolute -top-7 sm:-top-8 -right-2 sm:-right-4 z-20 items-center gap-1.5 px-2.5 py-1 rounded-xl bg-card/95 dark:bg-[#0c121e]/95 backdrop-blur-md border border-border/80 font-mono text-[9.5px] sm:text-[10px] text-foreground shadow-md select-none rotate-2 hover:rotate-0 hover:border-blue-500/40 transition-all">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-card/95 dark:bg-[#0c121e]/95 backdrop-blur-md border border-border/80 font-mono text-[10px] text-foreground shadow-sm hover:border-blue-500/40 transition-colors">
             <Rocket className="w-3.5 h-3.5 text-blue-500 shrink-0" />
             <span className="font-bold text-foreground">
               {locale === "es" ? "Casos Reales" : "Live Projects"}
             </span>
           </div>
+        </div>
 
-          {/* Ilustración 3D del Desarrollador Presentando Proyectos sobre el fondo */}
+        {/* Contenedor del Avatar 3D */}
+        <div className="relative w-48 h-48 sm:w-52 sm:h-52 flex items-center justify-center transition-transform duration-500 hover:scale-[1.01]">
           <Image
             src="/imgs/project-img.png"
             alt="Andrés Cardona - Proyectos y Arquitectura"
@@ -59,18 +59,18 @@ export const ProjectsAvatarCard = ({ locale }: ProjectsAvatarCardProps) => {
             priority
             className="w-full h-full object-contain drop-shadow-2xl select-none animate-float"
           />
+        </div>
 
-          {/* Badge 3 (Inferior Izquierdo / Anclado a la izquierda, LIBERANDO el logo de Python a la derecha): Producción */}
-          <div className="inline-flex absolute -bottom-3 sm:-bottom-4 left-0 sm:left-1 z-20 items-center gap-1.5 sm:gap-2 px-2.5 py-1 sm:px-3 sm:py-1 rounded-xl bg-card/95 dark:bg-[#0c121e]/95 backdrop-blur-md border border-blue-500/50 font-mono text-xs text-foreground shadow-xl shadow-blue-500/15 select-none rotate-1 hover:rotate-0 hover:border-blue-500/80 transition-all max-w-[200px] sm:max-w-none">
-            <Sparkles className="w-3.5 h-3.5 text-blue-500 animate-pulse shrink-0" />
-            <div className="flex flex-col">
-              <span className="font-bold text-blue-600 dark:text-blue-400 text-[10px] sm:text-[10.5px] leading-tight whitespace-nowrap">
-                {locale === "es" ? "Producción Comprobada" : "Production Proven"}
-              </span>
-              <span className="text-[8.5px] sm:text-[9px] text-muted-foreground leading-tight whitespace-nowrap">
-                {locale === "es" ? "Clean Architecture & Escala" : "Clean Architecture & Scale"}
-              </span>
-            </div>
+        {/* Badge Inferior Centrado (Sin cortar ni tapar iconos del avatar) */}
+        <div className="relative z-20 -mt-2 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-card/95 dark:bg-[#0c121e]/95 backdrop-blur-md border border-blue-500/50 font-mono text-xs text-foreground shadow-lg shadow-blue-500/15 hover:border-blue-500/80 transition-colors max-w-full">
+          <Sparkles className="w-3.5 h-3.5 text-blue-500 animate-pulse shrink-0" />
+          <div className="flex flex-col min-w-0">
+            <span className="font-bold text-blue-600 dark:text-blue-400 text-[10.5px] leading-tight truncate">
+              {locale === "es" ? "Producción Comprobada" : "Production Proven"}
+            </span>
+            <span className="text-[9px] text-muted-foreground leading-tight truncate">
+              {locale === "es" ? "Clean Architecture & Escala" : "Clean Architecture & Scale"}
+            </span>
           </div>
         </div>
       </div>

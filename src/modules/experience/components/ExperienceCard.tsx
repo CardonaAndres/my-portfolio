@@ -24,7 +24,7 @@ export const ExperienceCard = ({
   const summary = experience.summary?.[locale];
 
   return (
-    <div className="relative pl-6 sm:pl-8 border-l-2 border-border/80 group/timeline">
+    <div className="relative pl-4 sm:pl-8 border-l-2 border-border/80 group/timeline">
       {/* Marcador de nodo del timeline */}
       <div
         className={`absolute -left-[9px] top-4 w-4 h-4 rounded-full border-2 bg-background transition-all duration-200 ${
@@ -54,12 +54,12 @@ export const ExperienceCard = ({
           onClick={onToggle}
           aria-expanded={isOpen}
           aria-controls={`exp-content-${experience.id}`}
-          className="w-full text-left p-5 sm:p-6 flex flex-col gap-3 group/btn cursor-pointer select-none transition-colors"
+          className="w-full text-left p-4 sm:p-6 flex flex-col gap-3 group/btn cursor-pointer select-none transition-colors"
         >
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
             {/* Nombre de la Empresa y Badges */}
-            <div className="flex flex-wrap items-center gap-2.5">
-              <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground group-hover/btn:text-blue-600 dark:group-hover/btn:text-blue-400 transition-colors">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="text-lg sm:text-2xl font-bold tracking-tight text-foreground group-hover/btn:text-blue-600 dark:group-hover/btn:text-blue-400 transition-colors">
                 {experience.company}
               </h3>
               {experience.isCurrent && (
@@ -70,7 +70,7 @@ export const ExperienceCard = ({
             </div>
 
             {/* Fecha / Período y Botón Chevron */}
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center justify-between sm:justify-end gap-2.5 w-full sm:w-auto">
               <div className="flex items-center gap-1.5 font-mono text-xs text-blue-600 dark:text-blue-400 font-semibold px-2.5 py-1 rounded-lg bg-blue-500/10 border border-blue-500/20">
                 <Calendar className="w-3.5 h-3.5" />
                 <span>{period}</span>
@@ -144,7 +144,7 @@ export const ExperienceCard = ({
           }`}
         >
           <div className="overflow-hidden">
-            <div className="p-5 sm:p-7 pt-2 flex flex-col gap-6 border-t border-border/60">
+            <div className="p-4 sm:p-7 pt-2 flex flex-col gap-5 sm:gap-6 border-t border-border/60">
               {/* Resumen detallado */}
               {summary && (
                 <p className="text-sm text-muted-foreground leading-relaxed">

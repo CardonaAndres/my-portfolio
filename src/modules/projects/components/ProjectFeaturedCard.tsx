@@ -44,7 +44,7 @@ export const ProjectFeaturedCard = ({
               return (
                 <div
                   key={`${label}-${idx}`}
-                  className="rounded-xl border border-border/80 bg-muted/40 dark:bg-[#131a28]/80 px-2 py-1.5 text-center flex flex-col justify-center"
+                  className="min-w-0 rounded-xl border border-border/80 bg-muted/40 dark:bg-[#131a28]/80 px-2 py-1.5 text-center flex flex-col justify-center"
                 >
                   <span className="font-mono text-xs font-bold text-foreground truncate">
                     {value}

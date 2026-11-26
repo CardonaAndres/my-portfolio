@@ -40,7 +40,7 @@ export const ContactChannelsCard = ({
         </div>
 
         {/* Metadata compacta en 2 columnas: ubicación y respuesta */}
-        <div className="grid grid-cols-2 gap-2.5 font-mono text-xs">
+        <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-2.5 font-mono text-xs">
           <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-muted/40 dark:bg-[#131a28]/80 border border-border/70">
             <span className="w-7 h-7 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0">
               <MapPin className="w-3.5 h-3.5" />
@@ -87,10 +87,10 @@ export const ContactChannelsCard = ({
             </a>
           </div>
 
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <a
               href={SITE_CONFIG.links.email}
-              className="font-mono text-xs font-semibold text-foreground hover:text-blue-600 dark:hover:text-blue-400 transition-colors truncate"
+              className="font-mono text-xs font-semibold text-foreground hover:text-blue-600 dark:hover:text-blue-400 transition-colors truncate min-w-0"
             >
               {SITE_CONFIG.email}
             </a>
@@ -120,7 +120,7 @@ export const ContactChannelsCard = ({
       </div>
 
       {/* Redes Sociales (LinkedIn y GitHub) */}
-      <div className="grid grid-cols-2 gap-2.5 pt-3.5 border-t border-border/60">
+      <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2.5 pt-3.5 border-t border-border/60">
         <a
           href={SITE_CONFIG.links.linkedin}
           target="_blank"

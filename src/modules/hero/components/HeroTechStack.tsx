@@ -86,42 +86,42 @@ export const HeroTechStack = ({ locale = "es" }: HeroTechStackProps) => {
         </div>
       </div>
 
-      {/* Disposición Split: Ilustración 3D a la izquierda (con micro-badges alrededor) y Stack protagonista a la derecha */}
+      {/* Disposición Split: Ilustración 3D a la izquierda (con micro-badges sin colisión) y Stack protagonista a la derecha */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
-        {/* COLUMNA IZQUIERDA (lg:col-span-5 xl:col-span-4): Avatar 3D integrado al fondo con complementos arriba y badges sin solapamiento abajo */}
-        <div className="lg:col-span-5 xl:col-span-4 flex flex-col items-center lg:items-start justify-center relative pt-6 sm:pt-8 lg:py-10 pb-24 sm:pb-28">
+        {/* COLUMNA IZQUIERDA (lg:col-span-5 xl:col-span-4): Avatar 3D con badges en flujo limpio */}
+        <div className="lg:col-span-5 xl:col-span-4 flex flex-col items-center justify-center relative py-2 sm:py-4 gap-3">
           {/* Aura de iluminación ambiental circular */}
           <div
             aria-hidden="true"
-            className="absolute w-72 h-72 sm:w-80 sm:h-80 rounded-full bg-gradient-to-tr from-blue-600/25 via-blue-500/15 to-transparent blur-3xl -z-10 pointer-events-none"
+            className="absolute w-64 h-64 sm:w-72 sm:h-72 rounded-full bg-gradient-to-tr from-blue-600/25 via-blue-500/15 to-transparent blur-3xl -z-10 pointer-events-none"
           />
 
           {/* Micro-badge de cabecera arriba del avatar */}
-          <div className="flex items-center gap-2 mb-5.5 select-none">
+          <div className="flex items-center justify-center select-none">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 font-mono text-[11px] font-semibold">
               <Sparkles className="w-3 h-3 text-blue-500 shrink-0" />
               <span>Full Stack &amp; Cloud</span>
             </span>
           </div>
 
-          {/* Contenedor del Avatar 3D con Floating Badges arriba y abajo */}
-          <div className="relative w-64 h-64 sm:w-72 sm:h-72 transition-transform duration-500 hover:scale-[1.01]">
-            {/* Elemento decorativo superior izquierdo: Zero Downtime */}
-            <div className="inline-flex absolute -top-3 -left-3 sm:-left-5 z-20 items-center gap-1.5 px-2.5 py-1 rounded-lg bg-card/90 dark:bg-[#0c121e]/90 backdrop-blur-md border border-border/80 font-mono text-[10.5px] text-foreground shadow-md select-none hover:border-emerald-500/40 transition-colors">
+          {/* Fila superior de micro-badges sin solapamiento */}
+          <div className="flex flex-wrap items-center justify-center gap-2 z-20 select-none">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-card/90 dark:bg-[#0c121e]/90 backdrop-blur-md border border-border/80 font-mono text-[10.5px] text-foreground shadow-sm hover:border-emerald-500/40 transition-colors">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
               <span className="font-semibold text-emerald-600 dark:text-emerald-400">
                 Zero Downtime
               </span>
             </div>
 
-            {/* Elemento decorativo superior derecho: Terminal CI/CD */}
-            <div className="inline-flex absolute -top-3 -right-2 sm:-right-4 z-20 items-center gap-1.5 px-2.5 py-1 rounded-lg bg-card/90 dark:bg-[#0c121e]/90 backdrop-blur-md border border-border/80 font-mono text-[10.5px] text-foreground shadow-md select-none hover:border-blue-500/40 transition-colors">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-card/90 dark:bg-[#0c121e]/90 backdrop-blur-md border border-border/80 font-mono text-[10.5px] text-foreground shadow-sm hover:border-blue-500/40 transition-colors">
               <Terminal className="w-3 h-3 text-blue-500 shrink-0" />
               <span className="text-muted-foreground">CI/CD:</span>
               <span className="font-bold text-foreground">Automated</span>
             </div>
+          </div>
 
-            {/* Ilustración 3D con animación flotante */}
+          {/* Contenedor del Avatar 3D */}
+          <div className="relative w-56 h-56 sm:w-64 sm:h-64 transition-transform duration-500 hover:scale-[1.01]">
             <Image
               src="/imgs/stack-img.png"
               alt="Andrés Cardona - Stack Tecnológico"
@@ -130,28 +130,29 @@ export const HeroTechStack = ({ locale = "es" }: HeroTechStackProps) => {
               priority
               className="w-full h-full object-contain drop-shadow-2xl select-none animate-float"
             />
+          </div>
 
-            {/* Badge 1: Nivel Superior (Izquierda, más abajo para liberar el icono React) */}
-            <div className="inline-flex absolute -bottom-21 -left-2 sm:-left-7 z-10 items-center gap-2 px-3 py-1.5 rounded-xl bg-card/90 dark:bg-card/85 backdrop-blur-md border border-border/80 font-mono text-xs text-foreground shadow-lg shadow-black/10 hover:border-blue-500/40 select-none">
+          {/* Badges inferiores en flujo limpio (sin overflow ni colisiones en móvil o desktop) */}
+          <div className="w-full max-w-sm lg:max-w-xs flex flex-col sm:grid sm:grid-cols-2 lg:flex lg:flex-col gap-2 z-20 -mt-2 select-none font-mono text-xs">
+            <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-card/90 dark:bg-card/85 backdrop-blur-md border border-border/80 text-foreground shadow-md shadow-black/10 hover:border-blue-500/40 transition-colors min-w-0">
               <span className="w-2 h-2 rounded-full bg-blue-500 shrink-0" />
-              <div className="flex flex-col">
-                <span className="font-bold text-foreground text-[11px] leading-tight whitespace-nowrap">
+              <div className="flex flex-col min-w-0">
+                <span className="font-bold text-foreground text-[11px] leading-tight truncate">
                   Full Stack Ecosystem:
                 </span>
-                <span className="text-[10px] text-muted-foreground leading-tight whitespace-nowrap">
+                <span className="text-[10px] text-muted-foreground leading-tight truncate">
                   Frontend, Backend &amp; Cloud
                 </span>
               </div>
             </div>
 
-            {/* Badge 2: Nivel Inferior Escalonado (Derecha, sin solaparse con Badge 1) */}
-            <div className="inline-flex absolute -bottom-9 right-[-2px] sm:-right-4 z-20 items-center gap-2 px-3.5 sm:px-5 py-1.5 rounded-xl bg-card/95 dark:bg-card/90 backdrop-blur-md border border-blue-500/50 font-mono text-xs text-foreground shadow-xl shadow-blue-500/15 hover:border-blue-500/80 select-none">
+            <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-card/95 dark:bg-card/90 backdrop-blur-md border border-blue-500/50 text-foreground shadow-lg shadow-blue-500/15 hover:border-blue-500/80 transition-colors min-w-0">
               <Sparkles className="w-3.5 h-3.5 text-blue-500 animate-pulse shrink-0" />
-              <div className="flex flex-col">
-                <span className="font-bold text-blue-600 dark:text-blue-400 text-[11px] leading-tight whitespace-nowrap">
+              <div className="flex flex-col min-w-0">
+                <span className="font-bold text-blue-600 dark:text-blue-400 text-[11px] leading-tight truncate">
                   {locale === "es" ? "Producción Comprobada:" : "Production Proven:"}
                 </span>
-                <span className="text-[10px] text-muted-foreground leading-tight whitespace-nowrap">
+                <span className="text-[10px] text-muted-foreground leading-tight truncate">
                   {locale === "es"
                     ? "Clean Code & Alto Rendimiento"
                     : "Clean Code & High Performance"}
@@ -196,7 +197,7 @@ export const HeroTechStack = ({ locale = "es" }: HeroTechStackProps) => {
                 {/* Bloque Central: App-Icon Tiles en 2 Filas Centradas */}
                 <div className="flex flex-col items-center justify-center gap-2.5 my-auto">
                   {/* Fila Superior */}
-                  <div className="flex items-center justify-center gap-2.5">
+                  <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
                     {topRow.map((tech) => (
                       <div
                         key={tech.name}
@@ -216,7 +217,7 @@ export const HeroTechStack = ({ locale = "es" }: HeroTechStackProps) => {
                   </div>
 
                   {/* Fila Inferior */}
-                  <div className="flex items-center justify-center gap-2.5">
+                  <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
                     {bottomRow.map((tech) => (
                       <div
                         key={tech.name}

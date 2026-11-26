@@ -8,16 +8,16 @@ export const HeroHeader = ({ dict, locale }: HeroProps) => {
   return (
     <section className="flex flex-col gap-5 sm:gap-6 border-b border-border/80 pb-8 sm:pb-10">
       {/* Barra Superior en Móvil (< sm): Cápsula Única Integrada y Balanceada */}
-      <div className="flex sm:hidden items-center justify-between w-full px-3.5 py-2 rounded-full bg-card/70 dark:bg-card/50 backdrop-blur-md border border-border/70 text-xs font-mono shadow-2xs">
-        <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-semibold text-[11px]">
-          <span className="relative flex h-2 w-2">
+      <div className="flex sm:hidden flex-wrap items-center justify-between gap-x-3 gap-y-1.5 w-full px-3.5 py-2 rounded-2xl bg-card/70 dark:bg-card/50 backdrop-blur-md border border-border/70 text-xs font-mono shadow-2xs">
+        <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-semibold text-[11px] min-w-0">
+          <span className="relative flex h-2 w-2 shrink-0">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
           </span>
-          <span>{locale === "es" ? "Disponible para proyectos" : "Open to opportunities"}</span>
+          <span className="truncate">{locale === "es" ? "Disponible para proyectos" : "Open to opportunities"}</span>
         </div>
 
-        <div className="flex items-center gap-1.5 text-muted-foreground text-[11px]">
+        <div className="flex items-center gap-1.5 text-muted-foreground text-[11px] shrink-0">
           <MapPin className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
           <span>{dict.location}</span>
         </div>
@@ -122,7 +122,7 @@ export const HeroHeader = ({ dict, locale }: HeroProps) => {
           </div>
 
           {/* Botones de Acción Sólidos con Azul Rey Protagonista */}
-          <div className="flex flex-wrap items-center gap-3 pt-1">
+          <div className="flex flex-col min-[420px]:flex-row flex-wrap items-stretch min-[420px]:items-center gap-3 pt-1">
             {/* Botón Primario: Azul Rey Elegante */}
             <a
               href={`/${locale}#projects`}
@@ -201,13 +201,13 @@ export const HeroHeader = ({ dict, locale }: HeroProps) => {
           </div>
         </div>
 
-        {/* Columna Derecha Desktop (>= lg): Ilustración 3D Developer + 3 Floating Badges Desescalados */}
-        <div className="hidden lg:flex lg:col-span-5 items-center justify-end relative pt-6 pb-24">
+        {/* Columna Derecha Desktop (>= lg): Ilustración 3D Developer + 3 Badges Organizados sin Solapamiento */}
+        <div className="hidden lg:flex lg:col-span-5 flex-col items-center justify-center relative pt-4">
           {/* Aura de iluminación ambiental circular */}
-          <div className="absolute w-80 h-80 rounded-full bg-gradient-to-tr from-blue-600/25 via-blue-500/15 to-transparent blur-3xl -z-10 pointer-events-none" />
+          <div className="absolute w-72 h-72 rounded-full bg-gradient-to-tr from-blue-600/25 via-blue-500/15 to-transparent blur-3xl -z-10 pointer-events-none" />
 
-          {/* Contenedor del Avatar 3D con Floating Badges desescalados en la izquierda y derecha */}
-          <div className="relative w-full max-w-[360px] aspect-square transition-transform duration-500 hover:scale-[1.01]">
+          {/* Contenedor del Avatar 3D */}
+          <div className="relative w-full max-w-[320px] aspect-square transition-transform duration-500 hover:scale-[1.01]">
             <Image
               src="/imgs/me-hero.png"
               alt="Andrés Cardona - Ingeniero de Software Full Stack"
@@ -216,42 +216,47 @@ export const HeroHeader = ({ dict, locale }: HeroProps) => {
               priority
               className="w-full h-full object-contain drop-shadow-2xl select-none"
             />
+          </div>
 
-            {/* Badge 1: Especialidad Core Backend (Izquierda, nivel superior) */}
-            <div className="inline-flex absolute -bottom-4 -left-22 z-10 items-center gap-2 px-3 py-1.5 rounded-xl bg-card/90 dark:bg-card/85 backdrop-blur-md border border-border/80 font-mono text-xs text-foreground shadow-lg shadow-black/10 hover:border-blue-500/40 transition-all select-none">
-              <span className="w-2 h-2 rounded-full bg-blue-500 shrink-0" />
-              <div className="flex flex-col">
-                <span className="font-bold text-foreground text-[11px] leading-tight whitespace-nowrap">
-                  {dict.focusBackendLabel}:
-                </span>
-                <span className="text-[10px] text-muted-foreground leading-tight whitespace-nowrap">
-                  {dict.focusBackendText}
-                </span>
+          {/* Badges de Especialidad en flujo limpio (sin overflow ni colisiones en lg/xl) */}
+          <div className="relative z-10 -mt-5 w-full max-w-[380px] flex flex-col items-center gap-2 font-mono text-xs select-none">
+            <div className="grid grid-cols-2 gap-2 w-full">
+              {/* Badge 1: Especialidad Core Backend */}
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-card/90 dark:bg-card/85 backdrop-blur-md border border-border/80 text-foreground shadow-lg shadow-black/10 hover:border-blue-500/40 transition-all min-w-0">
+                <span className="w-2 h-2 rounded-full bg-blue-500 shrink-0" />
+                <div className="flex flex-col min-w-0">
+                  <span className="font-bold text-foreground text-[11px] leading-tight truncate">
+                    {dict.focusBackendLabel}:
+                  </span>
+                  <span className="text-[10px] text-muted-foreground leading-tight truncate">
+                    {dict.focusBackendText}
+                  </span>
+                </div>
+              </div>
+
+              {/* Badge 3: Frontend E2E */}
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-card/90 dark:bg-card/85 backdrop-blur-md border border-border/80 text-foreground shadow-lg shadow-black/10 hover:border-border transition-all min-w-0">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+                <div className="flex flex-col min-w-0">
+                  <span className="font-bold text-foreground text-[11px] leading-tight truncate">
+                    {dict.focusFrontendLabel}:
+                  </span>
+                  <span className="text-[10px] text-muted-foreground leading-tight truncate">
+                    {dict.focusFrontendText}
+                  </span>
+                </div>
               </div>
             </div>
 
-            {/* Badge 2: AI-First (Centro-izquierda, escalón inferior con separación armoniosa) */}
-            <div className="inline-flex absolute -bottom-15 left-4 z-20 items-center gap-2 px-3 py-1.5 rounded-xl bg-card/95 dark:bg-card/90 backdrop-blur-md border border-blue-500/50 font-mono text-xs text-foreground shadow-xl shadow-blue-500/15 hover:border-blue-500/80 transition-all select-none">
+            {/* Badge 2: AI-First (Centrado protagonista debajo) */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-card/95 dark:bg-card/90 backdrop-blur-md border border-blue-500/50 text-foreground shadow-xl shadow-blue-500/15 hover:border-blue-500/80 transition-all max-w-full">
               <Sparkles className="w-3.5 h-3.5 text-blue-500 animate-pulse shrink-0" />
-              <div className="flex flex-col">
-                <span className="font-bold text-blue-600 dark:text-blue-400 text-[11px] leading-tight whitespace-nowrap">
+              <div className="flex flex-col min-w-0">
+                <span className="font-bold text-blue-600 dark:text-blue-400 text-[11px] leading-tight truncate">
                   {dict.focusAiLabel ?? "AI-First"}:
                 </span>
-                <span className="text-[10px] text-muted-foreground leading-tight whitespace-nowrap">
+                <span className="text-[10px] text-muted-foreground leading-tight truncate">
                   {dict.focusAiText ?? "LLMs, Agentes & Automatización"}
-                </span>
-              </div>
-            </div>
-
-            {/* Badge 3: Frontend E2E (Derecha, nivel superior simétrico con Core) */}
-            <div className="inline-flex absolute -bottom-4 -right-16 z-10 items-center gap-2 px-3 py-1.5 rounded-xl bg-card/90 dark:bg-card/85 backdrop-blur-md border border-border/80 font-mono text-xs text-foreground shadow-lg shadow-black/10 hover:border-border transition-all select-none">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
-              <div className="flex flex-col">
-                <span className="font-bold text-foreground text-[11px] leading-tight whitespace-nowrap">
-                  {dict.focusFrontendLabel}:
-                </span>
-                <span className="text-[10px] text-muted-foreground leading-tight whitespace-nowrap">
-                  {dict.focusFrontendText}
                 </span>
               </div>
             </div>
