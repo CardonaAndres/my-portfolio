@@ -2,16 +2,24 @@
 
 import { useState, useRef } from "react";
 import Image from "next/image";
-import { Play, Pause, Volume2, VolumeX, Film, Image as ImageIcon } from "lucide-react";
+import { Play, Pause, Volume2, VolumeX, Film, Image as ImageIcon, ZoomIn } from "lucide-react";
 import type { ProjectMedia as ProjectMediaType } from "@/modules/projects/interfaces/project.interface";
 
 interface ProjectMediaProps {
   media: ProjectMediaType;
   className?: string;
   isFeatured?: boolean;
+  onExpand?: () => void;
+  expandLabel?: string;
 }
 
-export const ProjectMedia = ({ media, className = "", isFeatured = false }: ProjectMediaProps) => {
+export const ProjectMedia = ({
+  media,
+  className = "",
+  isFeatured = false,
+  onExpand,
+  expandLabel = "Ampliar imagen",
+}: ProjectMediaProps) => {
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(true);
   const [imageError, setImageError] = useState(false);
@@ -113,6 +121,23 @@ export const ProjectMedia = ({ media, className = "", isFeatured = false }: Proj
           {/* Overlay sutil solo si es cover */}
           {media.fit !== "contain" && (
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
+          )}
+
+          {/* Botón Mobile-First para abrir imagen/diagrama en pantalla completa */}
+          {onExpand && !imageError && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onExpand();
+              }}
+              aria-label={expandLabel}
+              title={expandLabel}
+              className="absolute bottom-2.5 right-2.5 z-10 inline-flex items-center gap-1.5 min-h-8 px-2.5 py-1.5 rounded-lg bg-slate-900/85 hover:bg-blue-600 text-white border border-white/15 backdrop-blur-md font-mono text-[10.5px] font-semibold shadow-md active:scale-95 transition-all cursor-pointer"
+            >
+              <ZoomIn className="w-3.5 h-3.5 shrink-0" />
+              <span className="hidden min-[380px]:inline">{expandLabel}</span>
+            </button>
           )}
         </div>
       )}

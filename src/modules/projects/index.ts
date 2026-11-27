@@ -4,6 +4,8 @@ export { ProjectFeaturedCard } from "@/modules/projects/components/ProjectFeatur
 export { ProjectsAvatarCard } from "@/modules/projects/components/ProjectsAvatarCard";
 export { ProjectCard } from "@/modules/projects/components/ProjectCard";
 export { ProjectModal } from "@/modules/projects/components/ProjectModal";
+export { ProjectImageLightbox } from "@/modules/projects/components/ProjectImageLightbox";
 export { ProjectMedia } from "@/modules/projects/components/ProjectMedia";
+export { useImageLightbox } from "@/modules/projects/hooks/useImageLightbox";
 export * from "@/modules/projects/interfaces/project.interface";
 export * from "@/modules/projects/constants/projects.constant";

@@ -10,12 +10,14 @@ interface ProjectFeaturedCardProps {
   project: ProjectItem;
   locale: Locale;
   onSelect?: (project: ProjectItem) => void;
+  onExpandImage?: (project: ProjectItem) => void;
 }
 
 export const ProjectFeaturedCard = ({
   project,
   locale,
   onSelect,
+  onExpandImage,
 }: ProjectFeaturedCardProps) => {
   return (
     <article
@@ -27,6 +29,8 @@ export const ProjectFeaturedCard = ({
         <ProjectMedia
           media={project.media}
           className="aspect-auto h-[175px] sm:h-[200px]"
+          onExpand={onExpandImage ? () => onExpandImage(project) : undefined}
+          expandLabel={locale === "es" ? "Ampliar" : "Expand"}
         />
 
         {project.metrics && project.metrics.length > 0 && (

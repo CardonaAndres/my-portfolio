@@ -78,6 +78,23 @@ export interface ProjectModalProps {
   project: ProjectItem | null;
   onClose: () => void;
   locale: Locale;
+  isLightboxOpen?: boolean;
+  onExpandImage?: (images: readonly ProjectMedia[], initialIndex: number) => void;
+}
+
+export interface ProjectImageLightboxProps {
+  isOpen: boolean;
+  images: readonly ProjectMedia[];
+  activeIndex: number;
+  zoom: number;
+  locale: Locale;
+  onClose: () => void;
+  onPrev: () => void;
+  onNext: () => void;
+  onZoomIn: () => void;
+  onZoomOut: () => void;
+  onResetZoom: () => void;
+  onToggleZoom: () => void;
 }
 
 export interface ProjectsSectionProps {

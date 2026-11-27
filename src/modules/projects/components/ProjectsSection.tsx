@@ -10,6 +10,8 @@ import { ProjectsAvatarCard } from "@/modules/projects/components/ProjectsAvatar
 import { ProjectFeaturedCard } from "@/modules/projects/components/ProjectFeaturedCard";
 import { ProjectCard } from "@/modules/projects/components/ProjectCard";
 import { ProjectModal } from "@/modules/projects/components/ProjectModal";
+import { ProjectImageLightbox } from "@/modules/projects/components/ProjectImageLightbox";
+import { useImageLightbox } from "@/modules/projects/hooks/useImageLightbox";
 
 interface ProjectsSectionProps {
   locale: Locale;
@@ -34,6 +36,16 @@ export const ProjectsSection = ({ locale }: ProjectsSectionProps) => {
     null,
   );
   const [activeFeaturedIndex, setActiveFeaturedIndex] = useState(0);
+  const lightbox = useImageLightbox();
+
+  const handleExpandProjectImages = (project: ProjectItem) => {
+    const rawMedia = [project.media, ...(project.gallery ?? [])];
+    const uniqueImages = rawMedia.filter(
+      (item, index, self) =>
+        item.type === "image" && index === self.findIndex((m) => m.url === item.url),
+    );
+    lightbox.openLightbox(uniqueImages, 0);
+  };
 
   // Proyectos destacados (sección superior izquierda)
   const featuredProjects = useMemo(() => {
@@ -149,6 +161,7 @@ export const ProjectsSection = ({ locale }: ProjectsSectionProps) => {
                 project={activeFeaturedProject}
                 locale={locale}
                 onSelect={setSelectedProject}
+                onExpandImage={handleExpandProjectImages}
               />
             </div>
 
@@ -185,6 +198,7 @@ export const ProjectsSection = ({ locale }: ProjectsSectionProps) => {
                   project={project}
                   locale={locale}
                   onSelect={setSelectedProject}
+                  onExpandImage={handleExpandProjectImages}
                 />
               ))}
             </div>
@@ -197,6 +211,24 @@ export const ProjectsSection = ({ locale }: ProjectsSectionProps) => {
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
         locale={locale}
+        isLightboxOpen={lightbox.isOpen}
+        onExpandImage={lightbox.openLightbox}
+      />
+
+      {/* Visor Lightbox Mobile-First para diagramas y capturas en pantalla completa */}
+      <ProjectImageLightbox
+        isOpen={lightbox.isOpen}
+        images={lightbox.images}
+        activeIndex={lightbox.activeIndex}
+        zoom={lightbox.zoom}
+        locale={locale}
+        onClose={lightbox.closeLightbox}
+        onPrev={lightbox.prevImage}
+        onNext={lightbox.nextImage}
+        onZoomIn={lightbox.zoomIn}
+        onZoomOut={lightbox.zoomOut}
+        onResetZoom={lightbox.resetZoom}
+        onToggleZoom={lightbox.toggleZoom}
       />
     </section>
   );

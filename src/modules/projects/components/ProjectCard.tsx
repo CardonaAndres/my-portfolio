@@ -10,9 +10,15 @@ interface ProjectCardProps {
   project: ProjectItem;
   locale: Locale;
   onSelect?: (project: ProjectItem) => void;
+  onExpandImage?: (project: ProjectItem) => void;
 }
 
-export const ProjectCard = ({ project, locale, onSelect }: ProjectCardProps) => {
+export const ProjectCard = ({
+  project,
+  locale,
+  onSelect,
+  onExpandImage,
+}: ProjectCardProps) => {
   return (
     <article
       onClick={() => onSelect?.(project)}
@@ -21,7 +27,11 @@ export const ProjectCard = ({ project, locale, onSelect }: ProjectCardProps) => 
       {/* Contenedor Superior: Media + Metadata */}
       <div className="space-y-3.5">
         {/* Media Preview (Video o Imagen) */}
-        <ProjectMedia media={project.media} />
+        <ProjectMedia
+          media={project.media}
+          onExpand={onExpandImage ? () => onExpandImage(project) : undefined}
+          expandLabel={locale === "es" ? "Ampliar" : "Expand"}
+        />
 
         {/* Fila de Categoría, Año y Estado */}
         <div className="flex items-center justify-between text-xs font-mono pt-1">

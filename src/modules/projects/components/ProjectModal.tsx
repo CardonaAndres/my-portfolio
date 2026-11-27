@@ -17,11 +17,18 @@ import {
   Layers,
   Wrench,
   AlertTriangle,
+  ZoomIn,
 } from "lucide-react";
 import { GithubIcon, TechIcon } from "@/core/components/icons";
 import type { ProjectModalProps, ProjectMedia } from "@/modules/projects/interfaces/project.interface";
 
-export const ProjectModal = ({ project, onClose, locale }: ProjectModalProps) => {
+export const ProjectModal = ({
+  project,
+  onClose,
+  locale,
+  isLightboxOpen = false,
+  onExpandImage,
+}: ProjectModalProps) => {
   const [prevProjectId, setPrevProjectId] = useState<string | null>(project?.id ?? null);
   const [activeMediaIndex, setActiveMediaIndex] = useState(0);
   const [isVideoPlaying, setIsVideoPlaying] = useState(true);
@@ -54,7 +61,7 @@ export const ProjectModal = ({ project, onClose, locale }: ProjectModalProps) =>
     document.body.style.overflow = "hidden";
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
+      if (e.key === "Escape" && !isLightboxOpen) {
         onClose();
       }
     };
@@ -64,9 +71,19 @@ export const ProjectModal = ({ project, onClose, locale }: ProjectModalProps) =>
       document.body.style.overflow = originalOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [project, onClose]);
+  }, [project, onClose, isLightboxOpen]);
 
   if (!project) return null;
+
+  const imageOnlyMedia = allMedia.filter((item) => item.type === "image");
+
+  const handleOpenCurrentImage = () => {
+    if (!onExpandImage || !currentMedia || currentMedia.type !== "image" || imageError) {
+      return;
+    }
+    const imageIndex = imageOnlyMedia.findIndex((item) => item.url === currentMedia.url);
+    onExpandImage(imageOnlyMedia, imageIndex >= 0 ? imageIndex : 0);
+  };
 
   return (
     <div
@@ -200,7 +217,12 @@ export const ProjectModal = ({ project, onClose, locale }: ProjectModalProps) =>
                     </div>
                   </div>
                 ) : (
-                  <div className="relative w-full h-full">
+                  <div
+                    className={`relative w-full h-full group/modal-img ${
+                      onExpandImage && !imageError ? "cursor-zoom-in" : ""
+                    }`}
+                    onClick={handleOpenCurrentImage}
+                  >
                     {!imageError ? (
                       <Image
                         src={currentMedia.url}
@@ -208,7 +230,7 @@ export const ProjectModal = ({ project, onClose, locale }: ProjectModalProps) =>
                         fill
                         unoptimized={currentMedia.url.endsWith(".svg")}
                         sizes="(max-width: 1024px) 100vw, 850px"
-                        className="object-contain select-none p-1"
+                        className="object-contain select-none p-1 transition-transform duration-300 group-hover/modal-img:scale-[1.015]"
                         onError={() => setImageError(true)}
                       />
                     ) : (
@@ -227,6 +249,21 @@ export const ProjectModal = ({ project, onClose, locale }: ProjectModalProps) =>
                       <ImageIcon className="w-3.5 h-3.5 text-blue-400" />
                       <span>{locale === "es" ? "Captura / Preview" : "Screenshot / Preview"}</span>
                     </div>
+
+                    {onExpandImage && !imageError && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleOpenCurrentImage();
+                        }}
+                        aria-label={locale === "es" ? "Ver imagen en pantalla completa" : "View image fullscreen"}
+                        className="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1.5 min-h-9 px-3 py-1.5 rounded-xl bg-slate-900/90 hover:bg-blue-600 text-white border border-white/15 backdrop-blur-md font-mono text-[11px] font-semibold shadow-lg active:scale-95 transition-all cursor-pointer"
+                      >
+                        <ZoomIn className="w-3.5 h-3.5 shrink-0" />
+                        <span>{locale === "es" ? "Ampliar" : "Expand"}</span>
+                      </button>
+                    )}
                   </div>
                 )}
               </div>
